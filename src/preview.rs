@@ -269,13 +269,14 @@ const KINDS: &[(&str, &str)] = &[
     ("m4a", "audio/mp4"),
     ("mp4", "video/mp4"),
     ("webm", "video/webm"),
+    ("mov", "video/quicktime"),
     ("wasm", "application/wasm"),
     ("gltf", "model/gltf+json"),
     ("glb", "model/gltf-binary"),
     ("pdf", "application/pdf"),
 ];
 
-fn kind(p: &Path) -> &'static str {
+pub fn kind(p: &Path) -> &'static str {
     let end = p.extension().unwrap_or_default().to_string_lossy().to_lowercase();
     let known = KINDS.iter().find(|(ends, _)| ends.split(' ').any(|e| e == end));
     known.map_or("application/octet-stream", |(_, kind)| kind)
@@ -328,7 +329,7 @@ async fn file(app: &App, site: &Site, dir: &Path, rq: &Parts) -> Result<Response
         p = p.join("index.html");
     }
     let now = stamp(&p);
-    let Some((time, size)) = now else {
+    let Some((_, size)) = now else {
         if let Some(near) = beside(app, dir, path, text(h, "referer")) {
             return Ok(to(&near, query));
         }
@@ -338,16 +339,28 @@ async fn file(app: &App, site: &Site, dir: &Path, rq: &Parts) -> Result<Response
     };
     site.saw(&p, now);
     let kind = kind(&p);
+    if kind.starts_with("text/html") && size < 20_000_000 {
+        let mut r = Response::new(Body::empty());
+        let out = r.headers_mut();
+        out.insert(header::CONTENT_TYPE, HeaderValue::from_static(kind));
+        out.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-cache"));
+        out.insert(header::CONTENT_SECURITY_POLICY, frame(app)?);
+        *r.body_mut() = with_script(Body::from(tokio::fs::read(&p).await?), &script(app, "", "")).await;
+        return Ok(r);
+    }
+    send(&p, kind, h, rq.method == Method::GET).await
+}
+
+/// A file as it is, or the part of it that was asked for.
+pub async fn send(p: &Path, kind: &'static str, h: &HeaderMap, body: bool) -> Result<Response> {
+    let Some((time, size)) = stamp(p) else {
+        return Ok(StatusCode::NOT_FOUND.into_response());
+    };
     let mut r = Response::new(Body::empty());
     let out = r.headers_mut();
     out.insert(header::CONTENT_TYPE, HeaderValue::from_static(kind));
     // Ask every time: the next version may be a second away.
     out.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-cache"));
-    if kind.starts_with("text/html") && size < 20_000_000 {
-        out.insert(header::CONTENT_SECURITY_POLICY, frame(app)?);
-        *r.body_mut() = with_script(Body::from(tokio::fs::read(&p).await?), &script(app, "", "")).await;
-        return Ok(r);
-    }
     let nanos = time.duration_since(SystemTime::UNIX_EPOCH).unwrap_or_default().as_nanos();
     let tag = format!("\"{nanos:x}-{size:x}\"");
     out.insert(header::ETAG, HeaderValue::from_str(&tag)?);
@@ -364,8 +377,8 @@ async fn file(app: &App, site: &Site, dir: &Path, rq: &Parts) -> Result<Response
         *r.status_mut() = StatusCode::PARTIAL_CONTENT;
     }
     r.headers_mut().insert(header::CONTENT_LENGTH, length.into());
-    if rq.method == Method::GET {
-        let mut f = tokio::fs::File::open(&p).await?;
+    if body {
+        let mut f = tokio::fs::File::open(p).await?;
         f.seek(std::io::SeekFrom::Start(from)).await?;
         *r.body_mut() = Body::from_stream(ReaderStream::with_capacity(f.take(length), 64 << 10));
     }

@@ -94,6 +94,10 @@ Every task shows its changes as a diff. Undo one file or all of them, or click a
 
 ![The changes of a finished task](docs/images/changes.en.png)
 
+## Share it
+
+Files the agent makes for you appear as cards in the conversation; pictures, sound and video play there. The menu of a task packs the project as a zip archive or saves the conversation as a page that opens in any browser. The archive leaves out ignored files and files that usually hold keys, such as `.env`. Look through both before you send them.
+
 ## Memory and tokens
 
 | | Private memory |

@@ -94,6 +94,10 @@ Her görev, değişikliklerini fark olarak gösterir. Tek dosyayı ya da hepsini
 
 ![Biten bir görevin değişiklikleri](docs/images/changes.tr.png)
 
+## Paylaş
+
+Ajanın senin için hazırladığı dosyalar konuşmada kart olarak görünür; resim, ses ve video orada açılır. Görevin menüsünden projeyi zip yapabilir veya konuşmayı her tarayıcıda açılan bir sayfa olarak kaydedebilirsin. Zip'e, Git'in yok saydığı dosyalar ve `.env` gibi genelde anahtar tutan dosyalar girmez. Yine de göndermeden önce ikisine de göz at.
+
 ## Bellek ve belirteç
 
 | | Özel bellek |

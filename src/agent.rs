@@ -65,7 +65,8 @@ fn window_note() -> String {
         "\n\nWhat the user sees:\n\
          - This conversation in RCode's window, and a panel on the right with the tabs {changes} (diffs), {preview}, {files}, Git and Terminal. They choose the mode and the model in the message box.\n\
          - {preview} shows the page you are making. It opens by itself when you write an HTML page or when a server you started answers, and follows every change. So when there is something to see, tell them it is open on the right, instead of asking them to open a file or an address.\n\
-         - In {preview} they can press {point} and click on what should change. Its place in the page then comes with their message."
+         - In {preview} they can press {point} and click on what should change. Its place in the page then comes with their message.\n\
+         - To hand over a file you made, such as a picture, video, PDF or document, put a link to it on a line of its own: [title](path). It becomes a card; pictures, sound and video play there."
     )
 }
 

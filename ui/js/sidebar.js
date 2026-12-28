@@ -5,6 +5,7 @@ import { confirm, guard, menu, prompt, toast } from './dialogs.js';
 import { ago, L } from './i18n.js';
 import { home, on, openTask, S } from './state.js';
 import { asMarkdown } from './thread.js';
+import { conversationPage } from './share.js';
 
 const MOD = navigator.platform.startsWith('Mac') ? '⌘' : 'Ctrl ';
 /** Folders the user has closed. */
@@ -51,6 +52,21 @@ export function taskMenu(anchor, t, options) {
       run: async () => {
         await copyText(asMarkdown({ ...(t.id === S.open ? S.task : await api('/sessions/' + t.id)), title: t.title }));
         toast(L('Markdown olarak kopyalandı', 'Copied as Markdown'));
+      },
+    },
+    {
+      icon: 'share', label: L('Konuşmayı dosya yap', 'Save the conversation as a page'),
+      run: async () => {
+        const task = { ...(t.id === S.open ? S.task : await api('/sessions/' + t.id)), title: t.title };
+        const { path } = await api(`/sessions/${t.id}/page`, { name: t.title || 'RCode', text: conversationPage(t.title || 'RCode', asMarkdown(task)) });
+        toast(L(`Kaydedildi: ${path}`, `Saved: ${path}`));
+      },
+    },
+    {
+      icon: 'file', label: L('Projeyi zip yap', 'Pack the project as a zip'),
+      run: async () => {
+        const r = await api(`/sessions/${t.id}/zip`, {});
+        toast(L(`${r.files} dosya paketlendi: ${r.path}`, `${r.files} files packed: ${r.path}`) + (r.kept ? L(`. ${r.kept} gizli anahtar dosyası dışarıda bırakıldı`, `. ${r.kept} files with keys were left out`) : ''));
       },
     },
     '-',

@@ -1,5 +1,11 @@
 # Changes
 
+## 0.4.0
+
+- Files the agent hands over appear as cards in the conversation. Pictures, sound and video play right there.
+- The file tab plays sound and video and shows PDF files.
+- Pass on your work: the project as a zip archive, without ignored files and without files that usually hold keys, or a conversation as a page that opens in any browser.
+
 ## 0.3.1
 
 - Links to files of the project in an answer can be clicked. They used to stay plain text.

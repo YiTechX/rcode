@@ -3,7 +3,7 @@ use super::{fail, ok, Fail, R, S};
 use crate::policy::{canon, resolve};
 use crate::shell::{Access, End, Proc};
 use crate::tools::{clip, show};
-use crate::{agent, git, lang, msg, shell, tools, window, App};
+use crate::{agent, git, lang, msg, preview, shell, tools, window, App};
 use anyhow::{anyhow, bail, Result};
 use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
@@ -162,7 +162,7 @@ async fn show_outside(State(app): S, Path(id): Path<String>, Json(b): Json<Outsi
 }
 
 /// Resolves a path of the file tab. It has to stay inside the workspace.
-fn inside(app: &App, ws: &std::path::Path, path: &str) -> Result<PathBuf> {
+pub fn inside(app: &App, ws: &std::path::Path, path: &str) -> Result<PathBuf> {
     let ws = canon(ws)?;
     let p = resolve(&ws, path);
     if !p.starts_with(&ws) || p.starts_with(&app.dir) {
@@ -202,6 +202,9 @@ async fn read_file(State(app): S, Path(id): Path<String>, Query(q): Params) -> R
     let size = std::fs::metadata(&p)?.len();
     if let Some(kind) = tools::image_type(&p).filter(|_| size < 10_000_000) {
         return Ok(Json(json!({"image": tools::data_url(kind, &std::fs::read(&p)?), "size": size})));
+    }
+    if let Some(sort) = super::share::media(preview::kind(&p)) {
+        return Ok(Json(json!({"media": sort, "size": size})));
     }
     if size > 1_000_000 {
         return Ok(Json(json!({"big": true, "size": size})));

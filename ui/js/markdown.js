@@ -76,6 +76,13 @@ function inline(s) {
   return s;
 }
 
+// A link to a file on a line of its own, perhaps in bold or as a point of a list.
+const LINKED = /^\s*(?:[-*+]\s+)?(?:\*\*)?!?\[([^\]]+)\]\((?:<([^<>\n]+)>|((?:[^()\n]|\([^()\n]*\))+?))\)(?:\*\*)?\s*$/;
+function card(line) {
+  const m = line.match(LINKED), path = m && linkedFile((m[2] || m[3]).trim());
+  return path && /\.\w+$/.test(path) ? `<file-card path="${escape(path)}" name="${escape(m[1])}"></file-card>` : '';
+}
+
 const RULE = /^\s*([-*_])(\s*\1){2,}\s*$/;
 const ITEM = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
 const startsBlock = l => /^\s*(```|#{1,6}\s|[-*+]\s|\d+[.)]\s|>|\|)/.test(l) || RULE.test(l);
@@ -126,6 +133,7 @@ export function markdown(source) {
   while (i < lines.length) {
     const l = lines[i], fence = l.match(/^\s*(`{3,})\s*([\w+#.-]*)/), heading = l.match(/^\s*(#{1,6})\s+(.*)/);
     if (!l.trim()) i++;
+    else if (card(l)) out += card(lines[i++]);
     else if (fence) {
       const body = [];
       for (i++; i < lines.length && !lines[i].trim().startsWith(fence[1]); i++) body.push(lines[i]);
@@ -146,7 +154,7 @@ export function markdown(source) {
     } else if (/^\s*\|/.test(l) && /^\s*\|?[\s:|-]+$/.test(lines[i + 1] || '')) out += table();
     else {
       const body = [lines[i++]];
-      while (i < lines.length && lines[i].trim() && !startsBlock(lines[i])) body.push(lines[i++]);
+      while (i < lines.length && lines[i].trim() && !startsBlock(lines[i]) && !card(lines[i])) body.push(lines[i++]);
       out += `<p>${body.map(inline).join('<br>')}</p>`;
     }
   }

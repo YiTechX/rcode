@@ -39,8 +39,8 @@ macro_rules! texts {
 
 const SCRIPTS: &[(&str, &str, &[u8])] = texts!(JS, "js":
     "api.js" "changes.js" "commands.js" "composer.js" "dialogs.js" "dom.js" "files.js" "follow.js" "git.js"
-    "browser.js" "connect.js" "home.js" "i18n.js" "main.js" "markdown.js" "palette.js" "panel.js" "pills.js"
-    "preview.js" "services.js" "settings.js" "shell.js" "sidebar.js" "state.js" "stream.js" "terminal.js" "thread.js" "usage.js"
+    "browser.js" "card.js" "connect.js" "home.js" "i18n.js" "main.js" "markdown.js" "palette.js" "panel.js" "pills.js"
+    "preview.js" "services.js" "settings.js" "share.js" "shell.js" "sidebar.js" "state.js" "stream.js" "terminal.js" "thread.js" "usage.js"
 );
 const STYLES: &[(&str, &str, &[u8])] =
     texts!(CSS, "css": "base.css" "layout.css" "home.css" "thread.css" "panel.css" "sheets.css");
@@ -50,7 +50,7 @@ const STYLES: &[(&str, &str, &[u8])] =
 fn policy(app: &App) -> HeaderValue {
     let p = format!(
         "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; \
-         font-src 'self'; connect-src 'self'; frame-src http://*.localhost:{}; frame-ancestors 'none'; \
+         font-src 'self'; media-src 'self'; connect-src 'self'; frame-src http://*.localhost:{}; frame-ancestors 'none'; \
          base-uri 'none'; form-action 'none'",
         app.previews.port()
     );

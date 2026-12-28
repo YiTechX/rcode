@@ -5,6 +5,7 @@ import { cancel, confirm, guard, menu, overlay, sheet } from './dialogs.js';
 import { duration, L } from './i18n.js';
 import { emit, on, openTask, S, send } from './state.js';
 import { diffRows, markdown } from './markdown.js';
+import './card.js';
 import { fill, forgetFiles } from './composer.js';
 import { Follow } from './follow.js';
 import { Stream } from './stream.js';

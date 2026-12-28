@@ -1,5 +1,5 @@
 // Tab with the files of the folder: a tree, a viewer and a small editor.
-import { api, outside } from './api.js';
+import { api, outside, picture } from './api.js';
 import { $, baseName, copyText, h, icon, iconButton } from './dom.js';
 import { confirm, guard, toast } from './dialogs.js';
 import { L } from './i18n.js';
@@ -7,6 +7,7 @@ import { emit, S } from './state.js';
 import { mention } from './composer.js';
 import { colour, escape, languageOf } from './markdown.js';
 import { fold } from './commands.js';
+import { size } from './card.js';
 
 /** Per task: open folders and the file on screen. */
 const state = new Map();
@@ -68,8 +69,6 @@ async function showTree() {
 
 // ---------- one file ----------
 
-const size = n => (n < 1024 ? `${n} B` : n < 1024 ** 2 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 ** 2).toFixed(1)} MB`);
-
 async function openFile(path, line) {
   editing = false;
   // Tools report full paths; inside the folder the short form is enough.
@@ -80,11 +79,17 @@ async function openFile(path, line) {
   const head = h('div.phead', iconButton('turn', L('Dosyalara dön', 'Back to the files'), guard(showTree), { class: 'back' }), h('span.path.grow', { title: path }, h('bdi', path)));
   const add = (...buttons) => head.append(...buttons);
   if (/\.(html?|svg)$/i.test(path)) add(iconButton('eye', L('Önizle', 'Preview'), () => emit('panel', { tab: 'preview', what: path })));
-  add(iconButton('plus', L('Mesaja ekle', 'Mention in the message'), () => mention(path)), iconButton('copy', L('Yolu kopyala', 'Copy the path'), e => copyText(path, e.currentTarget)));
+  add(iconButton('plus', L('Mesaja ekle', 'Mention in the message'), () => mention(path)), iconButton('folder', L('Klasörde göster', 'Show in the folder'), guard(() => outside(S.open, path))), iconButton('copy', L('Yolu kopyala', 'Copy the path'), e => copyText(path, e.currentTarget)));
   const { editor } = S.info, show = h('button.btn', { onclick: guard(() => outside(S.open, path)) }, L('Klasörde göster', 'Show in the folder'));
   if (f.text != null && editor) add(iconButton('code', L(`${editor} ile aç`, `Open in ${editor}`), guard(() => outside(S.open, path, true))));
   if (f.image) root.replaceChildren(head, h('div.picture', h('img', { src: f.image, alt: path }), h('p.hint', size(f.size))));
-  else if (f.text == null) root.replaceChildren(head, h('div.empty', icon('file'), h('p', f.big ? L(`Bu dosya burada göstermek için çok büyük (${size(f.size)}).`, `This file is too large to show here (${size(f.size)}).`) : L('Bu dosya metin değil.', 'This file is not text.')), show));
+  else if (f.media === 'pdf') {
+    const at = await api(`/sessions/${S.open}/preview`, { what: path });
+    root.replaceChildren(head, h('iframe.pdf', { src: at.origin + at.path, title: path }));
+  } else if (f.media) {
+    const src = picture(S.open, 'raw?path=' + encodeURIComponent(path));
+    root.replaceChildren(head, h('div.picture', f.media === 'image' ? h('img', { src, alt: path }) : h(f.media, { src, controls: true }), h('p.hint', size(f.size))));
+  } else if (f.text == null) root.replaceChildren(head, h('div.empty', icon('file'), h('p', f.big ? L(`Bu dosya burada göstermek için çok büyük (${size(f.size)}).`, `This file is too large to show here (${size(f.size)}).`) : L('Bu dosya metin değil.', 'This file is not text.')), show));
   else {
     add(iconButton('edit', L('Düzenle', 'Edit'), () => editFile(path, f.text)));
     const rows = f.text.replace(/\n$/, '').split('\n').length;

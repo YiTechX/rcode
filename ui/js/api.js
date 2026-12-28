@@ -28,10 +28,10 @@ export async function api(path, body, method = body ? 'POST' : 'GET') {
   return v;
 }
 
-/** Opens a page in the user's own browser. RCode's window has a profile of its own, without their sign-ins. */
 /** Opens the folder of a task or a file in it: in the file manager, or in the user's editor. */
 export const outside = (id, path = '', editor = false) => api(`/sessions/${id}/show`, { path, editor });
 
+/** Opens a page in the user's own browser. RCode's window has a profile of its own, without their sign-ins. */
 export const openLink = url => api('/open', { url }).catch(() => window.open(url, '_blank', 'noreferrer'));
 
 /** Address of a picture that belongs to a task. */

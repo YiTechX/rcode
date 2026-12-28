@@ -1,6 +1,7 @@
 //! JSON API for the interface.
 mod preview;
 mod settings;
+mod share;
 mod tasks;
 mod workspace;
 
@@ -39,5 +40,9 @@ fn ok() -> R {
 }
 
 pub fn router() -> Router<Arc<App>> {
-    settings::router().merge(tasks::router()).merge(workspace::router()).merge(preview::router())
+    settings::router()
+        .merge(tasks::router())
+        .merge(workspace::router())
+        .merge(preview::router())
+        .merge(share::router())
 }
