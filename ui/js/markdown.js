@@ -40,8 +40,18 @@ export const languageOf = path => (path.match(/\.([\w-]+)$/)?.[1] || path.split(
 
 // Something like src/app.js or app.js:42 opens in the file tab when clicked; window.status does not.
 const NAME = /^(?:\.\/)?[\w@.-]+(?:\/[\w@.-]+)*\.[A-Za-z]\w{0,9}(?::\d+)?$/;
-const KNOWN = /\/|:\d+$|\.([cm]?[jt]sx?|s?css|less|html?|json[c5l]?|mdx?|txt|py|rs|go|java|kts?|swift|[ch](pp|xx)?|cs|rb|php|sh|ps1|bat|cmd|ya?ml|toml|lock|ini|env|cfg|conf|sql|xml|svg|png|jpe?g|gif|webp|ico|vue|svelte|astro|csv|pdf|docx|xlsx|pptx|log|gradle|dart|lua|zig|woff2?)$/i;
+const KNOWN = /\/|:\d+$|\.([cm]?[jt]sx?|s?css|less|html?|json[c5l]?|mdx?|txt|py|rs|go|java|kts?|swift|[ch](pp|xx)?|cs|rb|php|sh|ps1|bat|cmd|ya?ml|toml|lock|ini|env|cfg|conf|sql|xml|svg|png|jpe?g|gif|webp|ico|vue|svelte|astro|csv|pdf|docx|xlsx|pptx|log|gradle|dart|lua|zig|woff2?|mp[34]|webm|mov|mkv|wav|ogg|zip|exe)$/i;
 const isFile = s => NAME.test(s) && KNOWN.test(s);
+
+/** Path in a link to a file of the project; empty for addresses, places in the text, and broken ones. */
+function linkedFile(target) {
+  if (/^(#|\/\/|(?![a-z]:[\\/])[a-z][\w+.-]*:)/i.test(target)) return '';
+  try {
+    return decodeURIComponent(target.replace(/#L(\d+).*$/, ':$1').replace(/#.*$/, '')).replace(/^\.\//, '');
+  } catch {
+    return '';
+  }
+}
 
 function inline(s) {
   // Finished pieces are kept aside so that later rules do not touch them.
@@ -51,6 +61,10 @@ function inline(s) {
   s = s.replace(/\u0000/g, '').replace(/(`+)(.+?)\1/g, (_, ticks, body) => {
     const code = escape(body.trim());
     return keep(isFile(body.trim()) ? `<button class="path" type="button" data-path="${code}">${code}</button>` : `<code>${code}</code>`);
+  });
+  s = s.replace(/!?\[([^\]]+)\]\((?:<([^<>\n]+)>|((?:[^()\n]|\([^()\n]*\))+?))(?:\s+"[^"]*")?\)/g, (whole, text, a, b) => {
+    const path = linkedFile((a || b).trim());
+    return path ? keep(`<button class="path named" type="button" data-path="${escape(path)}" title="${escape(path)}">${escape(text)}</button>`) : whole;
   });
   s = escape(s)
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, text, url) => link(url, text))

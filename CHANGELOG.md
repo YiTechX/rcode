@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.1
+
+- Links to files of the project in an answer can be clicked. They used to stay plain text.
+
 ## 0.3.0
 
 - Live preview: the page the agent makes, or the server it starts, opens next to the conversation and follows every change.
