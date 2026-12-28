@@ -41,7 +41,9 @@ export function popover(anchor, content, { width, right } = {}) {
   if (width) pop.style.width = width + 'px';
   document.body.append(pop);
   const a = anchor.getBoundingClientRect(), gap = 7;
-  const w = pop.offsetWidth, above = innerHeight - a.bottom < Math.min(pop.offsetHeight + gap, 320) && a.top > innerHeight - a.bottom;
+  // What belongs to the message box opens away from it, so that it never covers what is being written.
+  const w = pop.offsetWidth, up = anchor.closest('.dock') || innerHeight - a.bottom < Math.min(pop.offsetHeight + gap, 320);
+  const above = up && a.top > innerHeight - a.bottom;
   const room = (above ? a.top : innerHeight - a.bottom) - gap - 10;
   pop.style.maxHeight = room + 'px';
   const left = Math.max(10, Math.min(right ? a.right - w : a.left, innerWidth - w - 10));

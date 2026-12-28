@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.3
+
+- The plan and the other lists above the message box open upwards and no longer cover it.
+
 ## 0.5.2
 
 - New skill `threejs-video`: renders a Three.js scene frame by frame to a smooth MP4. It needs Node, ffmpeg, and Chrome or Edge.
