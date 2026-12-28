@@ -1,0 +1,11 @@
+name: An idea
+description: Something RCode could do. Türkçe yazabilirsin.
+labels: [idea]
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: What do you want to get done?
+      description: The situation matters more than the solution. Say how you do it today.
+    validations:
+      required: true

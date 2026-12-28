@@ -1,0 +1,23 @@
+name: Something is wrong
+description: Something does not work as it should. Türkçe yazabilirsin.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: The steps to get there help most. A picture is welcome; check that it shows no key.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: 0.2.0, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Service and model, if it matters
+      placeholder: OpenRouter, glm-5

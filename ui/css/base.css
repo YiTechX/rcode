@@ -1,0 +1,170 @@
+/* Fonts, colours and the small parts everything else is built from.
+   The interface is flat: one background, thin lines, and a shadow only under what floats. */
+
+@font-face { font-family: Inter; src: url(/fonts/inter.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD }
+@font-face { font-family: Inter; src: url(/fonts/inter-ext.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+100-130, U+132-151, U+154-2BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0 }
+@font-face { font-family: Mono; src: url(/fonts/mono.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+0-FF, U+131, U+2000-206F, U+2190-21FF, U+2500-257F }
+@font-face { font-family: Mono; src: url(/fonts/mono-ext.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+100-130, U+132-2BA, U+20A0-20C0 }
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  /* Boxes on the page, and what opens above it. */
+  --box: #0c0c0d;
+  --pop: #141415;
+  --fill1: rgba(255, 255, 255, .05);
+  --fill2: rgba(255, 255, 255, .09);
+  --fill3: rgba(255, 255, 255, .15);
+  --line: rgba(255, 255, 255, .11);
+  --tx: #ededef;
+  --tx2: #a1a1a8;
+  --tx3: #7d7d85;
+  --main: #ededef;
+  --main-hover: #fff;
+  --on-main: #0c0c0d;
+  --link: #6ea6ff;
+  --green: #40c46c;
+  --amber: #f0983c;
+  --red: #ff6b63;
+  --purple: #c08bf2;
+  --add: rgba(64, 196, 108, .13);
+  --del: rgba(255, 107, 99, .13);
+  --lift: 0 10px 30px rgba(0, 0, 0, .45);
+  --mono: Mono, ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+[data-theme=light] {
+  color-scheme: light;
+  --bg: #fff;
+  --box: #fafafa;
+  --pop: #fff;
+  --fill1: rgba(0, 0, 0, .04);
+  --fill2: rgba(0, 0, 0, .065);
+  --fill3: rgba(0, 0, 0, .12);
+  --line: rgba(0, 0, 0, .13);
+  --tx: #18181a;
+  --tx2: #5b5b61;
+  --tx3: #717177;
+  --main: #18181a;
+  --main-hover: #000;
+  --on-main: #fff;
+  --link: #1c62d6;
+  --green: #117a39;
+  --amber: #a65a00;
+  --red: #c8230f;
+  --purple: #7a3fc2;
+  --add: rgba(17, 122, 57, .1);
+  --del: rgba(200, 35, 15, .08);
+  --lift: 0 10px 30px rgba(0, 0, 0, .12);
+}
+
+*, ::before, ::after { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html, body { height: 100% }
+body {
+  display: flex; overflow: hidden; background: var(--bg); color: var(--tx);
+  font: 400 14px/1.5 Inter, system-ui, sans-serif; letter-spacing: -.006em;
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font: inherit; letter-spacing: inherit; color: inherit }
+button { border: 0; padding: 0; background: none; text-align: left; cursor: default }
+button:disabled { opacity: .4 }
+input, textarea { border: 0; background: none; outline: 0 }
+::placeholder { color: var(--tx3); opacity: 1 }
+:focus { outline: 0 }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 1px }
+/* A text field shows the focus with its own border. A browser counts every click into it as "visible". */
+input:not([type=checkbox], [type=radio]):focus-visible, textarea:focus-visible { outline: 0 }
+::selection { background: color-mix(in srgb, var(--link) 34%, transparent) }
+* { scrollbar-width: thin; scrollbar-color: var(--fill3) transparent }
+ul, ol { padding: 0; list-style: none }
+kbd { font: inherit; font-size: 12px; color: var(--tx3) }
+a { color: var(--link); text-decoration: none }
+a:hover { text-decoration: underline }
+
+svg.i { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+svg.i.s { width: 14px; height: 14px; stroke-width: 1.8 }
+
+.cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.grow { flex: 1; min-width: 0 }
+.faint { color: var(--tx3) }
+.mono { font-family: var(--mono); font-size: .93em; letter-spacing: 0 }
+.num { font-variant-numeric: tabular-nums }
+.plus { color: var(--green) }
+.minus { color: var(--red) }
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 9px; font-weight: 500; white-space: nowrap;
+}
+.btn:hover:not(:disabled) { background: var(--fill1) }
+.btn.main { border-color: transparent; background: var(--main); color: var(--on-main) }
+.btn.main:hover:not(:disabled) { background: var(--main-hover) }
+.btn.bad { color: var(--red) }
+.btn.small { height: 28px; padding: 0 10px; border-radius: 8px; font-size: 13px }
+.btn kbd { color: inherit; opacity: .6 }
+
+/* Square button with only an icon. */
+.ib { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 8px; color: var(--tx2) }
+.ib:hover:not(:disabled) { background: var(--fill1); color: var(--tx) }
+.ib.tiny { width: 26px; height: 26px; border-radius: 7px }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; min-width: 0; padding: 0 9px; border-radius: 8px; color: var(--tx2); font-size: 13px; font-weight: 450 }
+.chip:hover, .chip[aria-expanded=true] { background: var(--fill1); color: var(--tx) }
+.chip svg.i { width: 16px; height: 16px }
+.chip svg.i.s { width: 13px; height: 13px }
+
+/* ---------- inputs ---------- */
+
+.input { width: 100%; height: 36px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px }
+textarea.input { height: auto; min-height: 76px; padding: 8px 11px; resize: vertical; line-height: 1.5 }
+.input:hover { border-color: var(--fill3) }
+.input:focus { border-color: var(--tx2) }
+input[type=checkbox], input[type=radio] { width: 15px; height: 15px; flex: none; accent-color: var(--link) }
+
+.switch { position: relative; width: 34px; height: 20px; flex: none; border-radius: 10px; background: var(--fill3); transition: background .15s }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 8px; background: #fff; transition: transform .15s var(--ease) }
+.switch[aria-checked=true] { background: var(--main) }
+.switch[aria-checked=true]::after { background: var(--on-main); transform: translateX(14px) }
+
+/* Segmented control. */
+.seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 9px }
+.seg button { height: 26px; padding: 0 11px; border-radius: 6px; color: var(--tx2); font-size: 13px; white-space: nowrap }
+.seg button:hover { color: var(--tx) }
+.seg button[aria-pressed=true] { background: var(--fill2); color: var(--tx) }
+
+/* ---------- menus, sheets, toasts ---------- */
+
+.pop, .sheet, .toast { border: 1px solid var(--line); background: var(--pop); box-shadow: var(--lift); animation: fade .12s }
+@keyframes fade { from { opacity: 0 } }
+.pop { position: fixed; z-index: 60; min-width: 210px; max-width: min(420px, calc(100vw - 20px)); padding: 5px; overflow: auto; border-radius: 12px }
+.pop.out, .veil.out { opacity: 0; transition: opacity .1s }
+.item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 6px 9px; border-radius: 8px }
+.item svg.i { color: var(--tx2) }
+.item:hover, .item.on, .item:focus-visible { background: var(--fill1); outline: 0 }
+.item.bad, .item.bad svg.i { color: var(--red) }
+.item small { display: block; color: var(--tx2); font-size: 12.5px; line-height: 1.4 }
+.item kbd { margin-left: auto; padding-left: 14px }
+.item .tick { margin-left: auto; color: var(--tx) }
+.pop hr { border: 0; height: 1px; margin: 5px -5px; background: var(--line) }
+.pop h6 { padding: 9px 9px 4px; font-size: 12px; font-weight: 450; color: var(--tx3) }
+
+.veil { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(0, 0, 0, .6); animation: fade .12s }
+[data-theme=light] .veil { background: rgba(0, 0, 0, .25) }
+.sheet { display: flex; flex-direction: column; width: min(480px, 100%); max-height: calc(100vh - 60px); border-radius: 14px; overflow: hidden }
+.sheet > h3 { padding: 20px 22px 0; font-size: 16px; font-weight: 600; line-height: 1.35 }
+.sheet > .body { padding: 10px 22px 4px; overflow: auto; color: var(--tx2) }
+.sheet > .acts { display: flex; justify-content: flex-end; gap: 8px; padding: 18px 22px 20px }
+
+#toasts { position: fixed; z-index: 80; top: 14px; left: 50%; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(560px, 92vw); pointer-events: none }
+.toast { max-width: 100%; padding: 9px 15px; border-radius: 10px; overflow-wrap: anywhere; pointer-events: auto }
+
+.spin { width: 13px; height: 13px; flex: none; border-radius: 50%; border: 1.6px solid var(--fill3); border-top-color: currentColor; animation: turn .8s linear infinite }
+@keyframes turn { to { transform: rotate(1turn) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
+}

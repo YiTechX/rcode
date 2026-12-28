@@ -1,0 +1,47 @@
+[package]
+name = "rcode"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.89"
+description = "A coding agent that runs on your computer, with your own model provider"
+license = "MIT"
+repository = "https://github.com/YiTechX/rcode"
+readme = "README.md"
+keywords = ["agent", "ai", "coding", "llm", "mcp"]
+categories = ["development-tools"]
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.7", features = ["ws"] }
+base64 = "0.22"
+futures-util = "0.3"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+ignore = "0.4"
+percent-encoding = "2"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls-native-roots", "http2"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+similar = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "process", "fs", "io-util", "io-std", "signal"] }
+tokio-tungstenite = "0.24"
+tokio-util = { version = "0.7", features = ["io"] }
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[build-dependencies]
+winresource = { version = "0.1", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev]
+debug = 0
+[profile.release]
+opt-level = "s"
+codegen-units = 1
+lto = "fat"
+strip = true

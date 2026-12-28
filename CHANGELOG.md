@@ -1,0 +1,24 @@
+# Changes
+
+## 0.3.0
+
+- Live preview: the page the agent makes, or the server it starts, opens next to the conversation and follows every change.
+- Point at a part of the page, or at a spot in a 3D scene, to say what you mean. Errors of the page can be sent to the agent with one click.
+- Background commands keep their output, show their address and can be stopped. The model hears when one ends.
+- The model knows the window, so it can say where to look.
+- When a service fails, the window says why while it waits to ask again.
+- Spending limit per message.
+- Open a task's folder in the file manager or a file in your editor; copy a conversation as Markdown.
+
+## 0.2.0
+
+The first version.
+
+- Works with Claude, OpenAI, Gemini, OpenRouter, DeepSeek, Grok, GLM, Kimi, Ollama, LM Studio, and other services that speak the format of OpenAI or Anthropic.
+- Five modes from Plan to Full access, and a sandbox for commands on Linux and macOS.
+- Reads and changes files, runs commands and servers, uses a browser, reads and searches the web, connects to MCP servers.
+- Commands that do more than fill in a prompt: `/plan`, `/fix`, `/goal`, `/review`, `/test`, `/init`, `/commit`, `/pr`, `/undo`, `/compact`, `/context`, `/remember`.
+- Seven built-in skills, and support for the skill folders of other agents.
+- Keeps going when a service is busy: it waits as long as the service asks, counts down, asks again if an answer breaks off, and goes on without a picture that the service refuses.
+- Panel with changes, Git, files, terminal and the agent's browser. Tasks can work in a separate Git worktree.
+- Runs in a window or in the terminal, in English and Turkish.

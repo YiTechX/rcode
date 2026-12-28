@@ -1,0 +1,143 @@
+/* The panel on the right and its tabs. */
+
+#panel { position: relative; z-index: 20; display: flex; flex-direction: column; width: var(--panel); flex: none; border-left: 1px solid var(--line); background: var(--bg) }
+#panel.leaving { position: absolute; inset: 0 0 0 auto }
+.panel .tools { visibility: hidden }
+.tools { display: flex; gap: 2px }
+.dragging { user-select: none; cursor: ew-resize }
+.dragging iframe { pointer-events: none }
+.grip { position: absolute; z-index: 3; left: -3px; top: 0; bottom: 0; width: 7px; cursor: ew-resize; touch-action: none }
+
+.tabs { display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 8px; flex: none; border-bottom: 1px solid var(--line) }
+.tabs [role=tab] { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 8px; border-radius: 8px; color: var(--tx2); font-size: 13px; font-weight: 500 }
+.tabs [role=tab] > span { display: none }
+.tabs [role=tab]:hover { background: var(--fill1); color: var(--tx) }
+.tabs [aria-selected=true] { background: var(--fill2) !important; color: var(--tx) }
+.tabs [aria-selected=true] > span { display: inline }
+
+.pbody { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 0 12px 14px }
+.phead { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; gap: 6px; min-height: 46px; margin: 0 -12px; padding: 6px 12px; font-size: 13.5px; background: var(--bg) }
+.phead > .chip:first-child { margin-left: -6px }
+.phead b { font-weight: 500 }
+.path { min-width: 0; overflow: hidden; direction: rtl; text-align: left; text-overflow: ellipsis; white-space: nowrap; font: 450 12.8px var(--mono); letter-spacing: 0 }
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 70%; padding: 30px; color: var(--tx2); text-align: center }
+.empty svg.i { width: 26px; height: 26px; stroke-width: 1.2; color: var(--tx3) }
+.empty p { max-width: 27em; text-wrap: balance }
+.hint { padding: 10px 2px; color: var(--tx3); font-size: 12.5px }
+.quiet { padding: 12px 4px; color: var(--tx2) }
+.pbody h5 { margin: 24px 2px 6px; font-size: 13px; font-weight: 400; color: var(--tx3) }
+
+/* ---------- changes ---------- */
+
+.file { margin-bottom: 8px; border: 1px solid var(--line); border-radius: 10px; overflow: clip }
+.file header { display: flex; align-items: center; gap: 2px; height: 38px; padding: 0 6px 0 4px }
+.file header > button:first-child { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 6px; min-width: 0 }
+.file header .path { flex: 1 }
+.file header .num { flex: none; font-size: 12.5px }
+.file header small { flex: none; color: var(--tx3); font-size: 12px }
+.file .turn { color: var(--tx3); width: 13px; height: 13px }
+.file.open .turn { rotate: 90deg }
+.file .diff { display: none; border-top: 1px solid var(--line); border-radius: 0; padding-bottom: 6px }
+.file.open .diff { display: block }
+.file .diff b { cursor: pointer }
+.file .diff > div:not(.hunk, .linenote):hover b { color: var(--tx); font-weight: 600 }
+.linenote { position: sticky; left: 0; display: block !important; width: 100% !important; max-width: calc(var(--panel) - 26px); min-width: 0 !important; padding: 8px !important; font: 400 14px/1.5 Inter }
+.linenote > div { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px }
+
+/* ---------- Git ---------- */
+
+.gfiles { border: 1px solid var(--line); border-radius: 10px; overflow: clip }
+.gfile + .gfile { border-top: 1px solid var(--line) }
+.gline { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 6px 0 12px }
+.gline > button:nth-child(2) { display: flex; align-items: center; gap: 10px; height: 100% }
+.gline .path { flex: 1 }
+.gline small { color: var(--tx3); font-size: 12px }
+.gline small.st-A { color: var(--green) }
+.gline small.st-D, .gline small.st-U { color: var(--red) }
+.gline .ib { opacity: 0 }
+.gline:hover .ib, .gline .ib:focus-visible { opacity: 1 }
+.gfile > .diff { display: none; border-top: 1px solid var(--line); border-radius: 0; max-height: 420px; padding-bottom: 6px }
+.gfile.open > .diff { display: block }
+.gcommit { margin-top: 12px }
+.gcommit > div { display: flex; gap: 8px; margin-top: 8px }
+.gcommit .commit { flex: 1 }
+.gcommit textarea { min-height: 58px; resize: none }
+.glog { display: flex; align-items: baseline; gap: 10px; padding: 5px 2px; font-size: 13px }
+.glog time, .glog code { flex: none; color: var(--tx3); font-size: 12px }
+.glog code { font-family: var(--mono) }
+
+/* ---------- files ---------- */
+
+.tree { margin: 0 -4px }
+.tline { display: flex; align-items: center; gap: 7px; width: 100%; height: 28px; padding: 0 8px 0 calc(8px + var(--d, 0) * 15px); border-radius: 7px; font-size: 13.5px }
+.tline:hover { background: var(--fill1) }
+.tline svg.i { color: var(--tx3) }
+.tline b { font-weight: 450 }
+.tline .turn { width: 12px; height: 12px; margin: 0 1.5px }
+.tline[aria-expanded=true] .turn { rotate: 90deg }
+.back svg.i { rotate: 180deg }
+.source { position: relative; display: flex; border: 1px solid var(--line); border-radius: 10px; padding: 10px 0; overflow: auto }
+.source pre { overflow: visible; font-size: 12.5px }
+.source .nums { position: sticky; left: 0; padding: 0 12px 0 14px; background: var(--bg); color: var(--tx3); text-align: right; user-select: none }
+.source .mark { position: absolute; left: 0; right: 0; background: color-mix(in srgb, var(--link) 18%, transparent); pointer-events: none }
+.editor { display: block; width: 100%; height: calc(100% - 50px); padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; resize: none; font: 400 12.5px/1.6 var(--mono); letter-spacing: 0; tab-size: 4; white-space: pre; overflow: auto }
+.editor:focus { border-color: var(--tx2) }
+.picture { text-align: center }
+.picture img { max-width: 100%; border-radius: 10px; background: repeating-conic-gradient(var(--fill1) 0 25%, transparent 0 50%) 0 0 / 18px 18px }
+
+/* ---------- terminal ---------- */
+
+.p-terminal { padding-top: 10px }
+.screen { padding: 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; overflow: visible }
+.screen .bold { font-weight: 600 }
+.screen .c-n { color: var(--amber) }
+.screen .c-f { color: var(--link) }
+.screen .c-k { color: var(--purple) }
+.ask { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 4px; font: 400 12.5px var(--mono); letter-spacing: 0 }
+.ask > span { flex: none; color: var(--tx3) }
+.ask input { flex: 1; min-width: 0; height: 30px; letter-spacing: 0 }
+
+/* ---------- browser ---------- */
+
+.address { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0; height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--tx2); font-size: 13px }
+.live-page { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: zoom-in }
+.live-page img { display: block; width: 100% }
+.cursor { position: absolute; width: 16px; height: 16px; margin: -8px; border: 2px solid #fff; border-radius: 50%; background: #2f7bf6 }
+
+/* ---------- preview ---------- */
+
+.p-preview { display: flex; flex-direction: column; padding: 0; overflow: hidden }
+.p-preview[hidden] { display: none }
+.p-preview .phead { margin: 0; flex: none; border-bottom: 1px solid var(--line) }
+.p-preview .address { background: none }
+.p-preview .at { flex: 1; min-width: 0; height: 100%; font-size: 13px; line-height: 1; color: var(--tx); text-overflow: ellipsis }
+.p-preview .address > .cut, .pointing .address > .at { display: none }
+.pointing .address > .cut { display: block }
+.pointing .address { border-color: var(--tx2) }
+.point { gap: 6px }
+.point[aria-pressed=true] { background: var(--tx); color: var(--bg) }
+.stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #fff }
+.stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; transform-origin: 0 0 }
+.stage.phone { background: var(--fill1); overflow: auto }
+.stage.phone iframe { outline: 1px solid var(--line); inset: auto }
+.trouble { display: flex; align-items: center; gap: 9px; flex: none; min-height: 44px; padding: 6px 8px 6px 14px; border-top: 1px solid var(--line); font-size: 13px }
+.trouble[hidden] { display: none }
+.trouble svg.i { flex: none; color: var(--red) }
+.trouble .num { flex: none; color: var(--tx3) }
+.trouble .btn { flex: none }
+.proc + .proc { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px }
+.proc header { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 2px 0 8px }
+.proc .btn { flex: none }
+.proc .out { min-height: 130px; max-height: 230px; overflow: auto; padding: 2px 4px 6px 8px; color: var(--tx2) }
+.log { flex: 1; min-height: 0; overflow: auto; padding: 0 10px 12px }
+.offer { padding: 12px; overflow: auto }
+.offer .item small { display: block }
+.offer .empty { min-height: 0; padding: 60px 30px 40px }
+
+@media (max-width: 1100px) {
+  #panel { position: fixed; inset: 0 0 0 auto; box-shadow: var(--lift) }
+}
+@media (max-width: 900px) {
+  #panel { left: 0; width: auto; border: 0 }
+  #panel .grip { display: none }
+}

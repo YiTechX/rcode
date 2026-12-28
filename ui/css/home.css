@@ -1,0 +1,73 @@
+/* The home screen, and the page on which the first model is connected. */
+
+.home { display: flex; flex-direction: column; min-height: 100%; padding: 24px 24px 72px; justify-content: safe center }
+.home > * { width: 100%; max-width: 680px; margin-inline: auto }
+.home h1 { margin-bottom: 22px; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; text-align: center }
+.home p.lead { color: var(--tx2); text-align: center }
+.home .comp textarea { min-height: 78px; padding-top: 15px }
+
+.where { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 6px 4px 0 }
+.where .cut { max-width: 240px }
+
+.ideas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px }
+
+/* ---------- connecting a model ---------- */
+
+/* Without a model there is nothing else to do, so the page has nothing else on it. */
+.fresh #side { display: none }
+/* Starts at the same height on every step, so that only the content changes. */
+.first { width: min(520px, 100% - 40px); margin: 0 auto; padding: max(56px, 50vh - 290px) 0 48px }
+.first h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25 }
+.languages { position: absolute; top: 14px; right: 18px; display: flex; gap: 14px; font-size: 13px }
+.languages button { color: var(--tx3) }
+.languages button:hover, .languages [aria-pressed=true] { color: var(--tx) }
+
+.connect .lead { margin-top: 6px; color: var(--tx2) }
+.connect .hint { margin-top: 14px; padding: 0 }
+.connect h5 { margin: 22px 0 8px; font-size: 13px; font-weight: 400; color: var(--tx3) }
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.services button { display: flex; align-items: center; gap: 12px; min-width: 0; height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; font-weight: 500 }
+.services button:hover { background: var(--fill1) }
+.services small { margin-left: auto; color: var(--tx3); font-size: 12.5px; font-weight: 400 }
+.services .wide { grid-column: 1 / -1 }
+svg.glyph, .services svg.i { width: 19px; height: 19px; flex: none }
+svg.glyph { fill: currentColor }
+
+.connect .back { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 18px -4px; color: var(--tx2); font-size: 13px }
+.connect .back svg.i { rotate: 180deg }
+/* Above the line where the page begins, so that the heading stays where it was. */
+.first .back { margin-top: -39px }
+.connect .back:hover { color: var(--tx) }
+.connect .name { display: flex; align-items: center; gap: 12px }
+.connect .name svg.glyph { width: 24px; height: 24px }
+.connect .part { display: block; margin-top: 22px }
+.connect .part > span { display: block; margin-bottom: 7px; font-weight: 500 }
+.connect .part > small, .connect .part p { display: block; margin-top: 7px; color: var(--tx2); font-size: 13px; line-height: 1.5 }
+.connect .part .input { height: 42px }
+.secret { position: relative; display: block }
+.secret .input { padding-right: 76px; font-family: var(--mono); font-size: 13.5px; letter-spacing: 0 }
+.secret .input::placeholder { font-family: Inter }
+.secret .input.dots { -webkit-text-security: disc }
+.secret button { position: absolute; top: 0; right: 0; height: 100%; padding: 0 13px; color: var(--tx3); font-size: 13px }
+.secret button:hover { color: var(--tx) }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px }
+.quick button { height: 27px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--tx2); font-size: 13px }
+.quick button:hover { background: var(--fill1); color: var(--tx) }
+.pick-model { border: 1px solid var(--line); border-radius: 10px; overflow: hidden }
+.pick-model .input { height: 38px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0 }
+.pick-model > div { max-height: 208px; padding: 4px; overflow: auto }
+.pick-model .item small { flex: none; margin-left: auto; color: var(--tx3) }
+.pick-model .item .tick { margin-left: 0 }
+.pick-model .item > i { width: 14px }
+.status { display: flex; align-items: center; gap: 9px; margin-top: 12px; color: var(--tx2); overflow-wrap: anywhere }
+.status svg.i { color: var(--green) }
+.status.bad { align-items: flex-start; color: var(--red) }
+.status.bad svg.i { margin-top: 2px; color: inherit }
+.connect .go { display: flex; gap: 8px; margin-top: 22px }
+.first .go .main { flex: 1; height: 42px }
+.first .go .btn { height: 42px }
+
+@media (max-width: 560px) {
+  .home { padding-inline: 14px }
+  .services { grid-template-columns: 1fr }
+}
