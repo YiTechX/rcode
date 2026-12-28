@@ -43,7 +43,7 @@ const SCRIPTS: &[(&str, &str, &[u8])] = texts!(JS, "js":
     "preview.js" "services.js" "settings.js" "share.js" "shell.js" "sidebar.js" "state.js" "stream.js" "terminal.js" "thread.js" "usage.js"
 );
 const STYLES: &[(&str, &str, &[u8])] =
-    texts!(CSS, "css": "base.css" "layout.css" "home.css" "thread.css" "panel.css" "sheets.css");
+    texts!(CSS, "css": "base.css" "layout.css" "home.css" "thread.css" "panel.css" "sheets.css" "motion.css");
 
 /// Model output is shown in the page, so scripts and requests to anywhere else are switched off. Only
 /// the live preview, which has an origin of its own, may appear in a frame.

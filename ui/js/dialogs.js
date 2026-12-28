@@ -49,6 +49,7 @@ export function popover(anchor, content, { width, right } = {}) {
   // Tied to the edge it grows from, so that content may change its height.
   if (above) pop.style.bottom = innerHeight - a.top + gap + 'px';
   else pop.style.top = a.bottom + gap + 'px';
+  pop.style.setProperty('--from', `${a.left + a.width / 2 - left}px ${above ? '100%' : '0'}`);
   anchor.setAttribute('aria-expanded', 'true');
   openPop = { pop, anchor };
   return pop;

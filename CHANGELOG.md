@@ -1,5 +1,11 @@
 # Changes
 
+## 0.5.0
+
+- Six new skills: games, video and sound, Discord bots, publishing, GitHub, and data with charts.
+- Movement: menus grow out of their button, sheets and messages come up softly, the mark of a choice slides. It stays off if your system asks for less movement.
+- Add skills from GitHub: paste a link in the settings and choose. Skills made for other agents work too.
+
 ## 0.4.1
 
 - Calmer colours: the side bar, the page and the boxes on it are now easy to tell apart, and small text is easier to read.

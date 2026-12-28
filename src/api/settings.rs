@@ -29,6 +29,8 @@ pub fn router() -> Router<Arc<App>> {
         .route("/project", post(save_project))
         .route("/commands", get(list_commands))
         .route("/skills", get(list_skills).post(save_skill))
+        .route("/skills/offered", post(offered_skills))
+        .route("/skills/install", post(install_skill))
         .route("/skills/:name", get(show_skill).delete(delete_skill))
         .route("/usage", get(show_usage))
 }
@@ -398,6 +400,22 @@ struct SaveSkill {
 
 async fn save_skill(State(app): S, Json(b): Json<SaveSkill>) -> R {
     skills::save(&app, &b.old, b.name.trim(), &b.when, &b.text, b.manual)?;
+    ok()
+}
+
+#[derive(Deserialize)]
+struct FromGithub {
+    link: String,
+    #[serde(default)]
+    path: String,
+}
+
+async fn offered_skills(State(app): S, Json(b): Json<FromGithub>) -> R {
+    Ok(Json(skills::offered(&app, &b.link).await?.into()))
+}
+
+async fn install_skill(State(app): S, Json(b): Json<FromGithub>) -> R {
+    skills::install(&app, &b.link, &b.path).await?;
     ok()
 }
 

@@ -19,7 +19,7 @@ const CODE = [
 const NEW = [
   PLAN,
   ['brush', L('Sayfa tasarla', 'Design a page'), '/frontend-design', L('Şablon gibi durmayan sayfa tasarlar', 'Designs pages that do not look like a template')],
-  ['sandbox', L('3B sahne yap', 'Make a 3D scene'), '/threejs', L('Tarayıcıda 3B sahne ve oyun yapar', 'Makes 3D scenes and games for the browser')],
+  ['sandbox', L('Oyun yap', 'Make a game'), '/game', L('Oynanır bir sürümle başlar, üstüne ekler', 'Starts with something playable and builds on it')],
   WEB,
 ];
 

@@ -1,6 +1,6 @@
 // The conversation: messages, the work between them, and what is happening right now.
 import { api, picture } from './api.js';
-import { $, baseName, copyText, h, icon, iconButton } from './dom.js';
+import { $, baseName, copyText, h, icon, iconButton, rise } from './dom.js';
 import { cancel, confirm, guard, menu, overlay, sheet } from './dialogs.js';
 import { duration, L } from './i18n.js';
 import { emit, on, openTask, S, send } from './state.js';
@@ -451,7 +451,10 @@ const EVENTS = {
   delta,
   msg({ msg: m }) {
     const i = S.task.messages.push(m) - 1;
-    if (m.role === 'user' && !m.auto) follow.end();
+    if (m.role === 'user' && !m.auto) {
+      follow.end();
+      rise([...document.querySelectorAll('.thread .me')].pop(), 16);
+    }
     if (m.role !== 'tool' && m.role !== 'assistant') dropLive();
     add(m, i);
     if (S.tasks.get(S.open)?.running) say(WORKING);

@@ -78,7 +78,7 @@ Type `/` in the message field.
 
 `@` mentions a file, `!` runs a command yourself and adds its output. A Markdown file in `.rcode/commands` becomes a command of its own.
 
-**Skills** are instructions for one kind of work. The model sees only their names and loads the text when it fits. Built in: `browser-use`, `frontend-design`, `threejs`, `debugging`, `security-review`, `documents`, `skill-creator`. RCode also finds the skills in `.agents/skills` and `.claude/skills`, in the project and in your home folder.
+**Skills** are instructions for one kind of work. The model sees only their names and loads the text when it fits. Built in: `browser-use`, `frontend-design`, `threejs`, `game`, `video`, `discord-bot`, `publish`, `github`, `data`, `debugging`, `security-review`, `documents`, `skill-creator`. RCode also finds the skills in `.agents/skills` and `.claude/skills`, in the project and in your home folder. To add more, paste a GitHub link under Settings, Skills; only add those of people you trust, because the agent follows them.
 
 **MCP servers** add more tools, over stdin or HTTP (*Settings > MCP*).
 

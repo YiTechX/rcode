@@ -78,7 +78,7 @@ Mesaj alanına `/` yaz.
 
 İngilizce adları ve Türkçe harfsiz yazılışları da çalışır (`/fix`, `/duzelt`). `@` dosya ekler, `!` bir komutu kendin çalıştırıp çıktısını mesaja ekler. `.rcode/commands` klasöründeki her Markdown dosyası da bir komut olur.
 
-**Beceriler,** bir işin nasıl yapılacağını anlatan metinlerdir. Model yalnızca adlarını görür, iş uyunca metni yükler. Hazır gelenler: `browser-use`, `frontend-design`, `threejs`, `debugging`, `security-review`, `documents`, `skill-creator`. RCode, projedeki ve kullanıcı klasöründeki `.agents/skills` ve `.claude/skills` klasörlerini de bulur.
+**Beceriler,** bir işin nasıl yapılacağını anlatan metinlerdir. Model yalnızca adlarını görür, iş uyunca metni yükler. Hazır gelenler: `browser-use`, `frontend-design`, `threejs`, `game`, `video`, `discord-bot`, `publish`, `github`, `data`, `debugging`, `security-review`, `documents`, `skill-creator`. RCode, projedeki ve kullanıcı klasöründeki `.agents/skills` ve `.claude/skills` klasörlerini de bulur. Yenisini eklemek için Ayarlar, Beceriler bölümüne GitHub linkini yapıştır. Ajan becerinin yazdıklarına uyar, bu yüzden yalnızca güvendiğin kişilerinkini ekle.
 
 **MCP sunucuları** yeni araçlar ekler, stdin veya HTTP üzerinden (*Ayarlar > MCP*).
 

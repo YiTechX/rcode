@@ -1,6 +1,6 @@
 // Puts the window together: header, canvas, composer, shortcuts, and events from the server.
 import { api, listen, openLink } from './api.js';
-import { $, baseName, h, icon, iconButton } from './dom.js';
+import { $, baseName, h, icon, iconButton, rise } from './dom.js';
 import { guard, toast } from './dialogs.js';
 import { L } from './i18n.js';
 import { current, emit, home, on, openTask, S, send } from './state.js';
@@ -201,6 +201,7 @@ export function start(info) {
     drawThread();
     drawDock();
     toEnd(true);
+    rise($('.thread'), 6);
     focusComposer();
   });
   on('config', theme);

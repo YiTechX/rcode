@@ -1,6 +1,6 @@
 // A file the agent hands over, inside its answer: pictures, sound and video play there.
 import { api, outside, picture } from './api.js';
-import { baseName, h, icon, iconButton } from './dom.js';
+import { baseName, h, icon, iconButton, rise } from './dom.js';
 import { guard } from './dialogs.js';
 import { L } from './i18n.js';
 import { S } from './state.js';
@@ -25,6 +25,8 @@ customElements.define('file-card', class extends HTMLElement {
     const line = extra => h('div.handed', h('button.grow', { type: 'button', 'data-path': path, title: path }, icon('file'), h('span.cut', name), h('span.faint', extra)),
       extra && iconButton('folder', L('Klasörde göster', 'Show in the folder'), guard(() => outside(task, path))));
     this.replaceChildren(line(''));
+    // Not again while the paragraph around it is still being written.
+    if (!known.has(task + path)) rise(this);
     let f;
     try {
       f = await about(task, path);

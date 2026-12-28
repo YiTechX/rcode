@@ -101,7 +101,12 @@ export const icon = (name, extra = '') =>
 export const iconButton = (name, label, onclick, extra = {}) =>
   h('button.ib', { 'aria-label': label, title: label, onclick, ...extra }, icon(name));
 
-const EASE = 'cubic-bezier(.2, 0, 0, 1)';
+const SOFT = 'cubic-bezier(.16, 1, .3, 1)';
+
+/** Lets something new come up into its place. */
+export function rise(e, y = 10) {
+  if (!calm.matches) e?.animate([{ opacity: 0, transform: `translateY(${y}px)` }, {}], { duration: 380, easing: SOFT });
+}
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 /**
@@ -119,7 +124,7 @@ export function glide(elements, change) {
   if (calm.matches) return;
   elements.forEach((e, i) => {
     const now = middle(e), x = before[i] && now && before[i] - now;
-    if (x) e.animate([{ transform: `translateX(${x}px)` }, { transform: 'none' }], { duration: 220, easing: EASE });
+    if (x) e.animate([{ transform: `translateX(${x}px)` }, { transform: 'none' }], { duration: 340, easing: SOFT });
   });
 }
 
@@ -127,7 +132,7 @@ export function glide(elements, change) {
 export async function slide(e, x, out) {
   if (calm.matches) return;
   const steps = [{ transform: `translateX(${x}px)` }, { transform: 'none' }];
-  await e.animate(out ? steps.reverse() : steps, { duration: 220, easing: EASE }).finished.catch(() => {});
+  await e.animate(out ? steps.reverse() : steps, { duration: 340, easing: SOFT }).finished.catch(() => {});
 }
 
 /** Segmented control. `options` is a list of [value, label]. */
@@ -135,7 +140,12 @@ export function segments(options, value, onchange) {
   const box = h('div.seg', { role: 'group' }, options.map(([v, label]) => h('button', {
     'aria-pressed': String(v === value),
     onclick: e => {
-      for (const b of box.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
+      const now = e.currentTarget, old = [...box.children].find(b => b.getAttribute('aria-pressed') === 'true');
+      for (const b of box.children) b.setAttribute('aria-pressed', String(b === now));
+      if (old && old !== now && !calm.matches) {
+        const from = `translateX(${old.offsetLeft - now.offsetLeft}px)`;
+        now.animate([{ transform: from, width: old.offsetWidth + 'px' }, { transform: 'none', width: now.offsetWidth + 'px' }], { duration: 320, easing: SOFT, pseudoElement: '::before' });
+      }
       onchange(v);
     },
   }, label)));

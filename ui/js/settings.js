@@ -1,6 +1,6 @@
 // The settings window.
 import { api } from './api.js';
-import { $, baseName, h, icon, iconButton, segments, toggle } from './dom.js';
+import { $, baseName, h, icon, iconButton, onEnter, segments, toggle } from './dom.js';
 import { cancel, confirm, guard, menu, overlay, sheet, toast } from './dialogs.js';
 import { L, short } from './i18n.js';
 import { current, emit, home, MODES, modeIcon, price, project, S, saveConfig, saveProject } from './state.js';
@@ -128,6 +128,41 @@ function providerForm(p, back) {
 }
 
 // ---------- pages ----------
+
+/** Skills made for other agents have the same format, so any public repository will do. */
+function fromGithub() {
+  const link = h('input.input', { placeholder: 'github.com/anthropics/skills', 'aria-label': 'GitHub', spellcheck: 'false' });
+  const found = h('div.stack');
+  const find = guard(async () => {
+    found.replaceChildren(h('p.hint', L('Bakılıyor…', 'Looking…')));
+    let all;
+    try {
+      all = await api('/skills/offered', { link: link.value });
+    } catch (e) {
+      return found.replaceChildren(h('div.status.bad', e.message));
+    }
+    found.replaceChildren(group(...all.map(s => {
+      const add = h('button.btn.small', { disabled: s.there, onclick: guard(async () => {
+        add.disabled = true;
+        try {
+          await api('/skills/install', { link: link.value, path: s.path });
+          add.textContent = L('Eklendi', 'Added');
+          loadCommands(true);
+        } catch (e) {
+          add.disabled = false;
+          throw e;
+        }
+      }) }, s.there ? L('Var', 'There') : L('Ekle', 'Add'));
+      return h('div.setting', h('div.grow', h('span', s.name), h('small', s.about)), add);
+    })));
+  });
+  onEnter(link, find);
+  body.replaceChildren(h('h2', L('GitHub’dan ekle', 'Add from GitHub')),
+    h('div.acts', link, h('button.btn.main', { onclick: find }, L('Bul', 'Find')), h('button.btn', { onclick: () => show('skills') }, L('Geri', 'Back'))),
+    h('p.hint', L('Bir deponun veya tek bir becerinin linkini yapıştır. Ajan becerinin yazdıklarına uyar ve içindeki programları çalıştırabilir; yalnızca güvendiğin kişilerinkini ekle.', 'Paste the link of a repository or of one skill. The agent follows what a skill says and may run the programs in it, so only add those of people you trust.')),
+    found);
+  link.focus();
+}
 
 let page, nav, body;
 
@@ -263,7 +298,7 @@ const PAGES = {
     })();
     return [
       h('p.lead', L('Beceri, bir işin nasıl yapılacağını anlatır. Modele önce yalnızca adı gider; iş uyunca tamamını kendisi okur. İstersen /ad yazıp sen başlatırsın.', 'A skill explains how to do one kind of work. The model only gets its name at first and reads the rest when it fits. You can also start one with /name.')),
-      list, h('button.btn', { onclick: () => skillForm() }, L('Beceri ekle', 'Add a skill')),
+      list, h('div.acts', h('button.btn', { onclick: () => skillForm() }, L('Beceri yaz', 'Write a skill')), h('button.btn', { onclick: fromGithub }, L('GitHub’dan ekle', 'Add from GitHub'))),
       h('p.hint', L('Projedeki ve ana klasöründeki .agents/skills ve .claude/skills klasörleri kendiliğinden bulunur.', 'Folders called .agents/skills and .claude/skills in the project and in your home folder are found by themselves.')),
     ];
   }],
