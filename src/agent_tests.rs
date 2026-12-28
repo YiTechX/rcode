@@ -154,7 +154,9 @@ async fn until(f: impl Fn() -> bool) {
         }
     };
     // The first PowerShell on a busy Windows machine can take a long time to start.
-    tokio::time::timeout(Duration::from_secs(if cfg!(windows) { 90 } else { 20 }), wait).await.expect("took too long");
+    tokio::time::timeout(Duration::from_secs(if cfg!(windows) { 90 } else { 20 }), wait)
+        .await
+        .expect("took too long");
 }
 
 // ---------- tools and permissions ----------
