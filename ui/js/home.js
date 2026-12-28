@@ -24,7 +24,7 @@ const NEW = [
 ];
 
 const ideas = () => (S.folder ? CODE : NEW).map(([sign, name, command, about]) =>
-  h('button.pill', { title: `${command}: ${about}`, onclick: () => fill(command + ' ') }, icon(sign), name));
+  h('button', { onclick: () => fill(command + ' ') }, icon(sign), h('b', name), h('span.cut', about), h('kbd', command)));
 
 export function drawHome(root) {
   if (!S.cfg.providers.length) return drawFirst(root);

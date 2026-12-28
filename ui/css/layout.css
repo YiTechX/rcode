@@ -1,6 +1,6 @@
 /* The window: side bar, header, canvas and composer. */
 
-#side { z-index: 20; display: flex; flex-direction: column; width: 264px; flex: none; border-right: 1px solid var(--line); background: var(--bg) }
+#side { z-index: 20; display: flex; flex-direction: column; width: 264px; flex: none; background: var(--side) }
 .noside #side { position: absolute; inset: 0 auto 0 0; visibility: hidden }
 .brand { display: flex; align-items: center; height: 48px; flex: none; padding: 0 8px 0 18px; font-size: 15px; font-weight: 600 }
 .brand span { flex: 1 }
@@ -20,7 +20,7 @@
 .task > button:first-child { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 100%; padding: 0 10px }
 .task time { flex: none; color: var(--tx3); font-size: 12px; font-variant-numeric: tabular-nums }
 .task:hover { background: var(--fill1); color: var(--tx) }
-.task.on { background: var(--fill2); color: var(--tx) }
+.task.on { background: var(--fill2); color: var(--tx); font-weight: 500 }
 .task .ib { position: absolute; right: 4px; opacity: 0 }
 .task:hover .ib, .task:focus-within .ib, .task .ib[aria-expanded=true] { opacity: 1 }
 .task:hover time, .task:focus-within time { visibility: hidden }
@@ -30,8 +30,7 @@
 /* ---------- canvas ---------- */
 
 #main { position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0 }
-.top { display: flex; align-items: center; gap: 2px; height: 48px; flex: none; padding: 0 8px; border-bottom: 1px solid var(--line) }
-.top.bare { border-color: transparent }
+.top { display: flex; align-items: center; gap: 2px; height: 48px; flex: none; padding: 0 8px }
 .opener { display: none }
 .noside .opener { display: grid }
 .title { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 8px }
@@ -81,8 +80,8 @@
 .suggest span { color: var(--tx2); font-size: 13px }
 
 /* Above the composer: the plan, processes and changed files; questions and approvals. */
-.pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-bottom: 10px }
-.pill { display: flex; align-items: center; gap: 8px; min-width: 0; height: 32px; padding: 0 13px; border: 1px solid var(--line); border-radius: 16px; background: var(--box); font-size: 13px }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 8px }
+.pill { display: flex; align-items: center; gap: 8px; min-width: 0; height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--box); font-size: 13px }
 .pill:hover, .pill[aria-expanded=true] { background: var(--pop) }
 .pill svg.i { width: 15px; height: 15px; color: var(--tx2) }
 .pill .cut { max-width: 340px }

@@ -8,7 +8,7 @@
 .dragging iframe { pointer-events: none }
 .grip { position: absolute; z-index: 3; left: -3px; top: 0; bottom: 0; width: 7px; cursor: ew-resize; touch-action: none }
 
-.tabs { display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 8px; flex: none; border-bottom: 1px solid var(--line) }
+.tabs { display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 8px; flex: none }
 .tabs [role=tab] { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 8px; border-radius: 8px; color: var(--tx2); font-size: 13px; font-weight: 500 }
 .tabs [role=tab] > span { display: none }
 .tabs [role=tab]:hover { background: var(--fill1); color: var(--tx) }

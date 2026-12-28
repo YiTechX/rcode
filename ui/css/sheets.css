@@ -44,6 +44,7 @@
 .settings > .ib { position: absolute; z-index: 2; top: 12px; right: 12px }
 .settings nav { display: flex; flex-direction: column; gap: 1px; width: 200px; flex: none; padding: 12px 8px; border-right: 1px solid var(--line); overflow: auto }
 .settings nav button { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; flex: none; border-radius: 8px; color: var(--tx2) }
+.settings nav [data-page=tools], .settings nav [data-page=usage] { margin-top: 14px }
 .settings nav button:hover { background: var(--fill1); color: var(--tx) }
 .settings nav [aria-current=true] { background: var(--fill2) !important; color: var(--tx) }
 .page { flex: 1; min-width: 0; padding: 18px 26px 26px; overflow: auto }

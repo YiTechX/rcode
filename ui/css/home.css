@@ -2,14 +2,20 @@
 
 .home { display: flex; flex-direction: column; min-height: 100%; padding: 24px 24px 72px; justify-content: safe center }
 .home > * { width: 100%; max-width: 680px; margin-inline: auto }
-.home h1 { margin-bottom: 22px; font-size: 26px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; text-align: center }
+.home h1 { margin-bottom: 18px; padding-left: 4px; font-size: 28px; font-weight: 600; letter-spacing: -.024em; line-height: 1.25 }
 .home p.lead { color: var(--tx2); text-align: center }
 .home .comp textarea { min-height: 78px; padding-top: 15px }
 
 .where { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 6px 4px 0 }
 .where .cut { max-width: 240px }
 
-.ideas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px }
+.ideas { margin-top: 28px }
+.ideas button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 6px 12px; border-radius: 10px }
+.ideas button:hover { background: var(--fill1) }
+.ideas svg.i { color: var(--tx2) }
+.ideas b { flex: none; width: 124px; font-weight: 500 }
+.ideas span { flex: 1; color: var(--tx2) }
+.ideas kbd { flex: none }
 
 /* ---------- connecting a model ---------- */
 
@@ -70,4 +76,5 @@ svg.glyph { fill: currentColor }
 @media (max-width: 560px) {
   .home { padding-inline: 14px }
   .services { grid-template-columns: 1fr }
+  .ideas kbd { display: none }
 }

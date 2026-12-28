@@ -1,5 +1,11 @@
 # Changes
 
+## 0.4.1
+
+- Calmer colours: the side bar, the page and the boxes on it are now easy to tell apart, and small text is easier to read.
+- The home screen says what each suggestion does.
+- The settings are in groups.
+
 ## 0.4.0
 
 - Files the agent hands over appear as cards in the conversation. Pictures, sound and video play right there.
