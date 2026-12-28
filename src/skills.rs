@@ -25,6 +25,7 @@ const BUILTIN: &[Builtin] = builtin! {
     "browser-use": "Web sitelerinde gezer, form doldurur, veri toplar", "Works through websites, fills in forms, collects data";
     "frontend-design": "Şablon gibi durmayan sayfa ve arayüz tasarlar", "Designs pages and interfaces that do not look like a template";
     "threejs": "Tarayıcıda 3B sahne ve oyun yapar", "Builds 3D scenes and games for the browser";
+    "threejs-video": "Three.js sahnesinden akıcı MP4 çıkarır", "Renders a Three.js scene to a smooth MP4";
     "game": "Oyun yapar: hareket, çarpışma, bölüm, ses", "Makes games: movement, collisions, levels, sound";
     "video": "Video, GIF ve ses hazırlar, keser, dönüştürür", "Makes, cuts and converts video, GIF and sound";
     "discord-bot": "Discord botu yapar, bozuk olanı onarır", "Builds and repairs Discord bots";

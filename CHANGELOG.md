@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.2
+
+- New skill `threejs-video`: renders a Three.js scene frame by frame to a smooth MP4. It needs Node, ffmpeg, and Chrome or Edge.
+
 ## 0.5.1
 
 - More movement: the message box travels from the home screen to its place, the marks of the open task and tab slide, steps and paragraphs come in softly, and the theme fades over.
