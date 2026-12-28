@@ -107,6 +107,7 @@ class Work {
       $('.sum', this.node).hidden = false;
     }
     this.list.append(row);
+    if (happening) rise(row, 6);
   }
 
   picture(src) {

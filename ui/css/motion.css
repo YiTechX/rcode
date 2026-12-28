@@ -64,3 +64,13 @@
 
 /* Hidden, but it would go on turning. */
 .live.off .spin { animation: none }
+
+/* The mark of the open task slides from one to the next; see `travel`. */
+.task { z-index: 0 }
+.task.on:hover { background: none }
+.task.on::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 8px; background: var(--fill2) }
+
+/* The arrow comes in when there is something to send. */
+.send:not(:disabled) svg.i { animation: grow .4s var(--spring) }
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s }

@@ -1,5 +1,9 @@
 # Changes
 
+## 0.5.1
+
+- More movement: the message box travels from the home screen to its place, the marks of the open task and tab slide, steps and paragraphs come in softly, and the theme fades over.
+
 ## 0.5.0
 
 - Six new skills: games, video and sound, Discord bots, publishing, GitHub, and data with charts.

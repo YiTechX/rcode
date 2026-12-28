@@ -1,5 +1,5 @@
 // The panel on the right. Every tab is a module with an icon, a label and `draw`.
-import { $, glide, h, icon, iconButton, later, slide } from './dom.js';
+import { $, glide, h, icon, iconButton, later, rise, slide, travel } from './dom.js';
 import { guard } from './dialogs.js';
 import { L } from './i18n.js';
 import { emit, on, S } from './state.js';
@@ -42,7 +42,8 @@ function openPanel(name = tab, options) {
   if (!S.open) return;
   const fresh = !shown || name !== tab;
   tab = name;
-  if (!shown) {
+  const closed = !shown;
+  if (closed) {
     shown = true;
     glide(movers(), () => {
       document.body.classList.add('panel');
@@ -60,14 +61,18 @@ function openPanel(name = tab, options) {
     if (TABS[tab].stays) kept.set(tab, body);
     if (!body.isConnected) root().append(body);
     width();
+    if (!closed) rise(body, 8);
     emit('dock');
   }
   draw(options);
 }
 
 function drawTabs() {
-  const old = $('.tabs', root()), now = tabButtons();
-  old ? old.replaceWith(now) : root().append(now);
+  const old = $('.tabs', root()), now = tabButtons(), tabs = e => [...e.querySelectorAll('[role=tab]')];
+  if (!old) return root().append(now);
+  const places = new Map(tabs(old).map(e => [e.dataset.tab, e.getBoundingClientRect()]));
+  old.replaceWith(now);
+  for (const e of tabs(now)) travel(e, places.get(e.dataset.tab), { ms: 340 });
 }
 
 /** Ends what still runs behind the tabs. */

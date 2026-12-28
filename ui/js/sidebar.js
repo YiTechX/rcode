@@ -1,6 +1,6 @@
 // The list of tasks, grouped by folder.
 import { api, outside } from './api.js';
-import { $, baseName, copyText, glide, h, icon, iconButton, slide } from './dom.js';
+import { $, baseName, copyText, glide, h, icon, iconButton, rise, slide, travel } from './dom.js';
 import { confirm, guard, menu, prompt, toast } from './dialogs.js';
 import { ago, L } from './i18n.js';
 import { home, on, openTask, S } from './state.js';
@@ -92,7 +92,7 @@ function sign(t) {
 
 function taskRow(t) {
   const more = iconButton('more', L('Seçenekler', 'Options'), e => taskMenu(e.currentTarget, S.tasks.get(t.id), { right: true }), { class: 'tiny' });
-  return h('div.task', { class: t.id === S.open && 'on' },
+  return h('div.task', { class: t.id === S.open && 'on', 'data-id': t.id },
     h('button', { onclick: guard(() => openTask(t.id)), title: t.title },
       sign(t), h('span.cut.grow', t.title || L('Yeni görev', 'New task')), h('time', ago(t.updated))),
     more);
@@ -127,11 +127,19 @@ function render() {
   const label = f => names.filter(n => n === baseName(f)).length > 1 ? f.split(/[\\/]/).slice(-2).join('/') : baseName(f);
   const pinned = all.filter(t => t.pinned);
   const list = $('.tasks', $('#side')), top = list.scrollTop;
+  const place = e => e.getBoundingClientRect(), rows = () => [...list.querySelectorAll('[data-id]')];
+  const old = new Map(rows().map(e => [e.dataset.id, place(e)])), mark = $('.on', list), from = mark && place(mark), chosen = mark?.dataset.id;
   list.replaceChildren(...[
     pinned.length ? group('*', L('Sabitlenen', 'Pinned'), pinned) : [],
     [...folders].map(([f, tasks]) => group(f, label(f), tasks, { folder: f })),
   ].flat(3).filter(Boolean));
   list.scrollTop = top;
+  for (const e of rows()) {
+    if (old.has(e.dataset.id)) travel(e, old.get(e.dataset.id));
+    else if (old.size) rise(e, -8);
+  }
+  const now = $('.on', list);
+  if (now && now.dataset.id !== chosen && old.has(now.dataset.id)) travel(now, from, { mark: true, ms: 340 });
 }
 
 export function startSidebar({ settings, palette }) {

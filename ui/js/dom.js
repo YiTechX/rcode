@@ -128,6 +128,18 @@ export function glide(elements, change) {
   });
 }
 
+/**
+ * Lets an element travel from where `old`, the rectangle of its predecessor, was. With `mark` only its
+ * background moves, which is how the mark of the chosen one gets from one to the next.
+ */
+export function travel(e, old, { mark, ms = 460 } = {}) {
+  if (!e || !old?.width || calm.matches) return;
+  const now = e.getBoundingClientRect(), half = r => r.left + r.width / 2;
+  const x = half(old) - half(now), y = old.top - now.top;
+  if (!now.width || (Math.abs(x) < 1 && Math.abs(y) < 1)) return;
+  e.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: ms, easing: SOFT, pseudoElement: mark ? '::before' : undefined });
+}
+
 /** Slides a side surface in or out by its own width. Resolves when it is done. */
 export async function slide(e, x, out) {
   if (calm.matches) return;

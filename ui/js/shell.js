@@ -1,6 +1,6 @@
 // Puts the window together: header, canvas, composer, shortcuts, and events from the server.
 import { api, listen, openLink } from './api.js';
-import { $, baseName, h, icon, iconButton, rise } from './dom.js';
+import { $, baseName, h, icon, iconButton, rise, travel } from './dom.js';
 import { guard, toast } from './dialogs.js';
 import { L } from './i18n.js';
 import { current, emit, home, on, openTask, S, send } from './state.js';
@@ -24,14 +24,17 @@ function drawTitle() {
 }
 
 function draw() {
-  const main = $('#main'), t = current();
+  const main = $('#main'), t = current(), box = $('.comp', main)?.getBoundingClientRect(), wasHome = !!$('.home', main);
+  // The message box is the same one on every page, so it moves over instead of appearing anew.
+  const moveBox = () => box && wasHome === !!t && travel($('.comp', main), box, { ms: 620 });
   canvas = h('div.canvas');
   dock = null;
   // Only shown while the side bar, which has the same buttons, is hidden.
   const opener = [iconButton('side', L('Kenar çubuğu', 'Side bar') + ` (${MOD}B)`, toggleSidebar, { class: 'opener' }), iconButton('edit', L('Yeni görev', 'New task') + ` (${MOD}N)`, () => newTask(), { class: 'opener' })];
   if (!t) {
     main.replaceChildren(h('div.top.bare', opener), canvas);
-    return drawHome(canvas);
+    drawHome(canvas);
+    return moveBox();
   }
   dock = h('div.dock', h('div', createComposer()));
   const options = e => taskMenu(e.currentTarget, current());
@@ -40,6 +43,7 @@ function draw() {
   // The scroll bar takes some of the width of the conversation. The composer leaves out as much.
   dock.style.setProperty('--bar', (canvas.offsetWidth - canvas.clientWidth) / 2 + 'px');
   drawTitle();
+  moveBox();
 }
 
 /** Everything above the composer. It takes its room from the conversation. */
@@ -186,7 +190,12 @@ function links(e) {
 
 function theme() {
   const light = matchMedia('(prefers-color-scheme: light)').matches;
-  document.documentElement.dataset.theme = S.cfg.theme === 'auto' ? (light ? 'light' : 'dark') : S.cfg.theme;
+  const page = document.documentElement, now = S.cfg.theme === 'auto' ? (light ? 'light' : 'dark') : S.cfg.theme;
+  const change = () => (page.dataset.theme = now);
+  if (page.dataset.theme === now) return;
+  // One picture fades into the other, instead of every part changing for itself.
+  if (canvas && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(change);
+  else change();
 }
 
 export function start(info) {

@@ -9,6 +9,8 @@ import { codeBlock, colour, markdown } from './markdown.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 /** How far the shown text stays behind, in milliseconds. */
 const BEHIND = 110;
+/** How long a new paragraph takes to become fully visible. */
+const FADE = 340;
 const FENCE = /^\s*(`{3,})\s*([\w+#.-]*)/;
 /** Lines after an empty one that may still belong to the block before it. */
 const GOES_ON = /^(\s|[-*+]\s|\d+[.)]\s|>|\|)/;
@@ -96,9 +98,14 @@ export class Stream {
 
   replace(html) {
     const fresh = nodes(html);
+    const block = fresh.findLast(n => n.nodeType === 1), key = `${this.from} ${fresh.length}`;
+    if (key !== this.block) [this.block, this.born] = [key, performance.now()];
     for (const n of this.tail) n.remove();
     this.node.append(...fresh);
     this.tail = fresh;
+    // The paragraph being written is a new element every time, so its way in goes on where it was.
+    const age = performance.now() - this.born;
+    if (block && age < FADE && !calm.matches) block.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE, easing: 'ease-out' }).currentTime = age;
   }
 
   /** Everything up to here is final. */

@@ -20,7 +20,7 @@
 .task > button:first-child { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 100%; padding: 0 10px }
 .task time { flex: none; color: var(--tx3); font-size: 12px; font-variant-numeric: tabular-nums }
 .task:hover { background: var(--fill1); color: var(--tx) }
-.task.on { background: var(--fill2); color: var(--tx); font-weight: 500 }
+.task.on { color: var(--tx); font-weight: 500 }
 .task .ib { position: absolute; right: 4px; opacity: 0 }
 .task:hover .ib, .task:focus-within .ib, .task .ib[aria-expanded=true] { opacity: 1 }
 .task:hover time, .task:focus-within time { visibility: hidden }
