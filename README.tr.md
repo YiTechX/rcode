@@ -102,6 +102,10 @@ Ajanın senin için hazırladığı dosyalar konuşmada kart olarak görünür; 
 
 "Şunu hatırla" dersen sonraki görevler de bilir. Büyük işler aynı anda çalışan işçi ajanlara bölünebilir; bu daha çok belirteç harcar. Ayarlar, Telefon bölümündeki QR kodla aynı ağdaki telefondan görevleri izleyebilir, mesaj yazabilir, onay verebilir ve durdurabilirsin. Bağlantı şifrelenmez: yalnızca kendi ağında kullan.
 
+## Kendi görünümü
+
+"Temayı pembe yap", "altta yürüyen bir kedi ekle" demen yeter. RCode `~/RCode-tema/custom.css` dosyasını yazar ve pencere hemen değişir. Yeni davranış gerekiyorsa `custom.js` yazar; bu kod pencerenin bütün yetkisine sahip olduğu için önce sana gösterilir ve yalnızca izin verirsen çalışır. Ayarlar, Görünüm bölümünden sıfırlanır.
+
 ## Güncellemeler
 
 RCode günde iki kez GitHub'a yeni sürüm var mı diye bakar ve varsa kurar; bir sonraki açılışta geçerli olur. İkisini de Ayarlar, Hakkında bölümünden kapatabilirsin.

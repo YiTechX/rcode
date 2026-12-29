@@ -1,5 +1,9 @@
 # Changes
 
+## 0.8.0
+
+- RCode can change its own look: ask for a colour theme or a little pet. It writes `~/RCode-tema/custom.css`, which applies at once. For new behaviour it can also write `custom.js`, which runs only after you have seen it and allowed it. Settings, Appearance resets both.
+
 ## 0.7.0
 
 - Memory: the agent can note a preference or a fact for later tasks. It asks first; the notes are under Settings, Project and Model.

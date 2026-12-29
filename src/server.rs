@@ -40,7 +40,7 @@ macro_rules! texts {
 const SCRIPTS: &[(&str, &str, &[u8])] = texts!(JS, "js":
     "api.js" "changes.js" "commands.js" "composer.js" "dialogs.js" "dom.js" "files.js" "follow.js" "git.js"
     "browser.js" "card.js" "connect.js" "home.js" "i18n.js" "main.js" "markdown.js" "palette.js" "phone.js" "panel.js" "pills.js"
-    "preview.js" "services.js" "settings.js" "share.js" "shell.js" "sidebar.js" "state.js" "stream.js" "terminal.js" "thread.js" "update.js" "usage.js"
+    "preview.js" "services.js" "settings.js" "share.js" "shell.js" "sidebar.js" "state.js" "stream.js" "terminal.js" "thread.js" "look.js" "update.js" "usage.js"
 );
 const STYLES: &[(&str, &str, &[u8])] =
     texts!(CSS, "css": "base.css" "layout.css" "home.css" "thread.css" "panel.css" "sheets.css" "motion.css");
@@ -64,10 +64,40 @@ pub fn router(app: Arc<App>) -> Router {
         .layer(DefaultBodyLimit::max(40 << 20));
     let page = || async { file("text/html; charset=utf-8", include_bytes!("../ui/index.html")) };
     let mut r = Router::new().route("/", get(page)).nest("/api", api);
+    r = r.route("/custom.css", get(look_css)).route("/custom.js", get(look_js));
     for (path, kind, bytes) in [FILES, SCRIPTS, STYLES].concat() {
         r = r.route(path, get(move || async move { file(kind, bytes) }));
     }
     r.layer(middleware::map_response_with_state(policy(&app), secure)).with_state(app)
+}
+
+/// The user's own style sheet and script. They are outside the settings folder, so that the agent can
+/// write them.
+pub fn look_file(name: &str) -> Option<std::path::PathBuf> {
+    crate::config::home().map(|h| h.join("RCode-tema").join(name))
+}
+
+pub fn look_text(name: &str) -> String {
+    look_file(name).and_then(|f| std::fs::read_to_string(f).ok()).unwrap_or_default()
+}
+
+pub fn checksum(bytes: &[u8]) -> String {
+    ring::digest::digest(&ring::digest::SHA256, bytes).as_ref().iter().map(|b| format!("{b:02x}")).collect()
+}
+
+fn own(kind: &'static str, text: String) -> Response {
+    ([(header::CONTENT_TYPE, kind), (header::CACHE_CONTROL, "no-store")], text).into_response()
+}
+
+async fn look_css() -> Response {
+    own("text/css", look_text("custom.css"))
+}
+
+/// Only the script the user has seen and allowed is ever handed out.
+async fn look_js(State(app): State<Arc<App>>) -> Response {
+    let js = look_text("custom.js");
+    let allowed = app.cfg.read().unwrap().look_script == checksum(js.as_bytes());
+    own("text/javascript", if allowed { js } else { String::new() })
 }
 
 fn file(kind: &'static str, bytes: &'static [u8]) -> Response {

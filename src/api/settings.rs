@@ -2,7 +2,9 @@
 use super::{fail, ok, R, S};
 use crate::config::{Config, McpServer, Project, Provider};
 use crate::policy::canon;
-use crate::{browser, commands, git, lang, llm, mcp, msg, phone, shell, skills, update, usage, window, App};
+use crate::{
+    browser, commands, git, lang, llm, mcp, msg, phone, server, shell, skills, update, usage, window, App,
+};
 use anyhow::Result;
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
@@ -34,6 +36,9 @@ pub fn router() -> Router<Arc<App>> {
         .route("/skills/:name", get(show_skill).delete(delete_skill))
         .route("/usage", get(show_usage))
         .route("/update", get(update_status).post(update_now))
+        .route("/look", get(look))
+        .route("/look/allow", post(allow_look))
+        .route("/look/reset", post(reset_look))
         .route("/phone", get(phone_status).post(phone_switch))
 }
 
@@ -456,6 +461,40 @@ async fn phone_switch(State(app): S, Json(b): Json<Switch>) -> R {
         false => phone::stop(&app),
     }
     Ok(Json(phone::status(&app)))
+}
+
+async fn look(State(app): S) -> R {
+    let (css, js) = (server::look_text("custom.css"), server::look_text("custom.js"));
+    let hash = server::checksum(js.as_bytes());
+    let allowed = !js.is_empty() && app.cfg.read().unwrap().look_script == hash;
+    Ok(Json(json!({"css": css, "js": js, "hash": hash, "allowed": allowed})))
+}
+
+#[derive(Deserialize)]
+struct Allow {
+    hash: String,
+}
+
+/// The user has seen the script with this checksum and wants it to run.
+async fn allow_look(State(app): S, Json(b): Json<Allow>) -> R {
+    let mut c = app.cfg.write().unwrap();
+    let mut new = c.clone();
+    new.look_script = b.hash;
+    new.save(&app.dir)?;
+    *c = new;
+    Ok(Json(json!({})))
+}
+
+/// Puts the own files aside; they are not thrown away.
+async fn reset_look() -> R {
+    for name in ["custom.css", "custom.js"] {
+        if let Some(f) = server::look_file(name).filter(|f| f.exists()) {
+            let mut aside = f.clone().into_os_string();
+            aside.push(".bak");
+            std::fs::rename(&f, aside)?;
+        }
+    }
+    Ok(Json(json!({})))
 }
 
 async fn show_usage(State(app): S) -> R {

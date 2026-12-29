@@ -6,6 +6,7 @@ import { ago, L } from './i18n.js';
 import { home, on, openTask, S } from './state.js';
 import { asMarkdown } from './thread.js';
 import { startUpdates } from './update.js';
+import { startLook } from './look.js';
 import { conversationPage } from './share.js';
 
 const MOD = navigator.platform.startsWith('Mac') ? '⌘' : 'Ctrl ';
@@ -153,6 +154,7 @@ export function startSidebar({ settings, palette }) {
     h('div.foot', h('button', { onclick: settings }, icon('gear'), L('Ayarlar', 'Settings'))),
   );
   startUpdates();
+  startLook();
   on('tasks', render);
   on('open', render);
   // In a small window it lies above the page and has done its job once something was picked.

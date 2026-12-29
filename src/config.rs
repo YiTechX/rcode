@@ -158,6 +158,8 @@ pub struct Config {
     pub update_check: bool,
     /// Install them without asking; they apply at the next start.
     pub auto_update: bool,
+    /// Checksum of the own script of the window that the user has allowed to run.
+    pub look_script: String,
     pub workspaces: Vec<String>,
     pub projects: BTreeMap<String, Project>,
 }
@@ -194,6 +196,7 @@ impl Default for Config {
             sound: false,
             update_check: true,
             auto_update: true,
+            look_script: String::new(),
             workspaces: vec![],
             projects: Default::default(),
         }

@@ -7,6 +7,7 @@ import { current, emit, home, MODES, modeIcon, price, project, S, saveConfig, sa
 import { loadCommands } from './commands.js';
 import { drawUpdate } from './update.js';
 import { phonePage } from './phone.js';
+import { refreshLook } from './look.js';
 import { connector } from './connect.js';
 import { cleanKey, glyph, serviceAt } from './services.js';
 import { markdown } from './markdown.js';
@@ -328,7 +329,9 @@ const PAGES = {
           await saveConfig({ lang });
           // Every module read its texts while loading.
           location.reload();
-        })))),
+        }))),
+        line(L('Özel görünüm', 'Own look'), L('“Temayı pembe yap” veya “bana bir evcil hayvan ekle” diye yazman yeter.', 'Just write “make the theme pink” or “add me a pet”.'),
+          h('button.btn.small', { onclick: guard(async () => { await api('/look/reset', {}); await refreshLook(); toast(L('Varsayılan görünüme dönüldü', 'Back to the default look')); }) }, L('Sıfırla', 'Reset')))),
       group(
         line(L('Bildirim', 'Notifications'), L('Pencere arkadayken görev bittiğinde veya onay beklediğinde.', 'When a task ends or waits for you while the window is in the background.'), notify),
         line(L('Ses', 'Sound'), '', flag('sound', L('Ses', 'Sound')))),

@@ -22,6 +22,7 @@ macro_rules! builtin {
 }
 
 const BUILTIN: &[Builtin] = builtin! {
+    "customize": "RCode'un görünümünü değiştirir: renkler, tema, evcil hayvan", "Changes how RCode looks: colours, theme, a pet";
     "browser-use": "Web sitelerinde gezer, form doldurur, veri toplar", "Works through websites, fills in forms, collects data";
     "frontend-design": "Şablon gibi durmayan sayfa ve arayüz tasarlar", "Designs pages and interfaces that do not look like a template";
     "threejs": "Tarayıcıda 3B sahne ve oyun yapar", "Builds 3D scenes and games for the browser";

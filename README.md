@@ -102,6 +102,10 @@ Files the agent makes for you appear as cards in the conversation; pictures, sou
 
 Say "remember that ..." and later tasks know it. Large jobs can be split among helper agents, which costs more tokens. Under Settings, Phone a QR code lets a phone in the same network watch tasks, write, approve and stop. The connection is not encrypted: use it in your own network only.
 
+## Its own look
+
+Ask for it: "make the theme pink", "add a cat that walks along the bottom". RCode writes `~/RCode-tema/custom.css` and the window changes at once. For new behaviour it writes `custom.js`; the window shows you the code and runs it only if you allow it, because it has all the rights of the window. Reset under Settings, Appearance.
+
 ## Updates
 
 RCode asks GitHub twice a day whether there is a new version and, by default, installs it; it applies the next time RCode opens. Switch either off under Settings, About.
