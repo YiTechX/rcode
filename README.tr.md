@@ -98,6 +98,10 @@ Her görev, değişikliklerini fark olarak gösterir. Tek dosyayı ya da hepsini
 
 Ajanın senin için hazırladığı dosyalar konuşmada kart olarak görünür; resim, ses ve video orada açılır. Görevin menüsünden projeyi zip yapabilir veya konuşmayı her tarayıcıda açılan bir sayfa olarak kaydedebilirsin. Zip'e, Git'in yok saydığı dosyalar ve `.env` gibi genelde anahtar tutan dosyalar girmez. Yine de göndermeden önce ikisine de göz at.
 
+## Güncellemeler
+
+RCode günde iki kez GitHub'a yeni sürüm var mı diye bakar ve varsa kurar; bir sonraki açılışta geçerli olur. İkisini de Ayarlar, Hakkında bölümünden kapatabilirsin.
+
 ## Bellek ve belirteç
 
 | | Özel bellek |
@@ -112,7 +116,7 @@ Belirteç harcamamak için RCode talimatlarını ve araç listesini sabit tutar,
 
 ## Verilerin
 
-- Her şey bilgisayarında kalır. RCode'un sunucusu yoktur ve hiçbir veri toplamaz. İstekler yalnızca seçtiğin hizmete ve görevinin kullandığı sayfa ve sunuculara gider.
+- Her şey bilgisayarında kalır. RCode'un sunucusu yoktur ve hiçbir veri toplamaz. İstekler seçtiğin hizmete, görevinin kullandığı sayfa ve sunuculara, bir de güncelleme için GitHub'a gider.
 - Ayarlar, anahtarlar ve konuşmalar, sisteminin ayar klasöründeki `rcode` dizinindedir. **Anahtarlar şifrelenmez.** Linux ve macOS'ta dosyayı yalnızca senin kullanıcın okuyabilir.
 - Pencere, `127.0.0.1` üzerindeki yerel bir sunucuyla konuşur. Sunucu yalnızca her açılışta yeniden üretilen gizli anahtarı taşıyan istekleri kabul eder.
 

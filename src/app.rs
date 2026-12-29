@@ -32,6 +32,7 @@ pub struct App {
     pub port: u16,
     /// Open windows.
     pub clients: AtomicUsize,
+    pub update: Mutex<crate::update::Status>,
 }
 
 impl App {
@@ -48,6 +49,7 @@ impl App {
             terminals: Default::default(),
             mcp: Default::default(),
             usage: Default::default(),
+            update: Default::default(),
             token,
             port,
             clients: Default::default(),

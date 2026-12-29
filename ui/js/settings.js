@@ -5,6 +5,7 @@ import { cancel, confirm, guard, menu, overlay, sheet, toast } from './dialogs.j
 import { L, short } from './i18n.js';
 import { current, emit, home, MODES, modeIcon, price, project, S, saveConfig, saveProject } from './state.js';
 import { loadCommands } from './commands.js';
+import { drawUpdate } from './update.js';
 import { connector } from './connect.js';
 import { cleanKey, glyph, serviceAt } from './services.js';
 import { markdown } from './markdown.js';
@@ -338,12 +339,19 @@ const PAGES = {
     return [
       h('div.about', h('img', { src: '/icon.svg', alt: '' }), h('div', h('b', 'RCode'), h('br'), h('span', L('Sürüm ', 'Version ') + S.info.version))),
       group(
+        line(L('Güncellemeleri denetle', 'Check for updates'), L('Yeni sürüm var mı diye GitHub’a bakar.', 'Asks GitHub whether there is a new version.'), flag('update_check', L('Güncellemeleri denetle', 'Check for updates'))),
+        line(L('Kendiliğinden kur', 'Install by itself'), L('Yeni sürümü indirip kurar; RCode’u bir sonraki açışında geçerli olur.', 'Downloads and installs new versions; they apply the next time RCode opens.'), flag('auto_update', L('Kendiliğinden kur', 'Install by itself'))),
+        line(L('Sürümü şimdi denetle', 'Check now'), '', h('button.btn.small', { onclick: guard(async () => {
+          const u = await drawUpdate(await api('/update', { install: false }));
+          toast(u.version ? L(`Yeni sürüm var: ${u.version}. Kenar çubuğundan güncelle.`, `Version ${u.version} is there. Update from the side bar.`) : L('En son sürümdesin', 'This is the latest version'));
+        }) }, L('Denetle', 'Check')))),
+      group(
         line(L('Yenileme hızı', 'Refresh rate'), L('Ekranının hızına kendiliğinden uyar.', 'Follows the speed of your screen.'), rate),
         line(L('Veri klasörü', 'Data folder'), S.info.dir),
         line(L('Tarayıcı', 'Browser'), S.info.browser || L('Bulunamadı', 'Not found')),
         line(L('Komut yalıtımı', 'Command isolation'), S.info.sandbox ? L('Var', 'Available') : L('Yok', 'Not available')),
         line(L('Lisans', 'Licence'), 'MIT')),
-      h('p.hint', L('RCode kullanım verisi toplamaz. İstekler yalnızca seçtiğin sağlayıcıya gider.', 'RCode collects no usage data. Requests go only to the provider you choose.')),
+      h('p.hint', L('RCode kullanım verisi toplamaz. İstekler seçtiğin sağlayıcıya gider; güncelleme denetimi açıksa bir de GitHub’a sorulur.', 'RCode collects no usage data. Requests go to the provider you choose and, if update checks are on, to GitHub.')),
     ];
   }],
 };

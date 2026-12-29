@@ -1,6 +1,6 @@
 [package]
 name = "rcode"
-version = "0.5.3"
+version = "0.6.0"
 edition = "2021"
 rust-version = "1.89"
 description = "A coding agent that runs on your computer, with your own model provider"
@@ -20,6 +20,7 @@ hyper-util = { version = "0.1", features = ["tokio"] }
 ignore = "0.4"
 percent-encoding = "2"
 regex = "1"
+ring = "0.17"
 reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls-native-roots", "http2"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }

@@ -98,6 +98,10 @@ Every task shows its changes as a diff. Undo one file or all of them, or click a
 
 Files the agent makes for you appear as cards in the conversation; pictures, sound and video play there. The menu of a task packs the project as a zip archive or saves the conversation as a page that opens in any browser. The archive leaves out ignored files and files that usually hold keys, such as `.env`. Look through both before you send them.
 
+## Updates
+
+RCode asks GitHub twice a day whether there is a new version and, by default, installs it; it applies the next time RCode opens. Switch either off under Settings, About.
+
 ## Memory and tokens
 
 | | Private memory |
@@ -112,7 +116,7 @@ To save tokens, RCode keeps its instructions and tool list unchanged so that pro
 
 ## Your data
 
-- Everything stays on your computer. RCode has no server and collects nothing. Requests go to the provider you picked and to the pages and servers your task uses.
+- Everything stays on your computer. RCode has no server and collects nothing. Requests go to the provider you picked, to the pages and servers your task uses, and, for updates, to GitHub.
 - Settings, keys and conversations are in the `rcode` folder of your system's configuration directory. **Keys are not encrypted.** On Linux and macOS only your user can read the file.
 - The window talks to a local server on `127.0.0.1` that accepts only requests with a secret made at every start.
 

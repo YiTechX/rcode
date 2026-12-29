@@ -112,3 +112,4 @@
   .suggest button { grid-template-columns: 1fr; gap: 0 }
   .title span { display: none }
 }
+#side .foot .update { color: var(--link) }

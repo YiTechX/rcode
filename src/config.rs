@@ -154,6 +154,10 @@ pub struct Config {
     pub lang: String,
     pub notify: bool,
     pub sound: bool,
+    /// Ask GitHub for new versions of RCode.
+    pub update_check: bool,
+    /// Install them without asking; they apply at the next start.
+    pub auto_update: bool,
     pub workspaces: Vec<String>,
     pub projects: BTreeMap<String, Project>,
 }
@@ -188,6 +192,8 @@ impl Default for Config {
             lang: String::new(),
             notify: false,
             sound: false,
+            update_check: true,
+            auto_update: true,
             workspaces: vec![],
             projects: Default::default(),
         }

@@ -1,5 +1,9 @@
 # Changes
 
+## 0.6.0
+
+- RCode tells you about new versions and installs them by itself; they apply the next time it opens. A download is only installed if its checksum matches the one GitHub names and the new program runs. Both can be switched off under Settings, About.
+
 ## 0.5.3
 
 - The plan and the other lists above the message box open upwards and no longer cover it.

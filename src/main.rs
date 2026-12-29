@@ -27,6 +27,7 @@ mod session;
 mod shell;
 mod skills;
 mod tools;
+mod update;
 mod usage;
 mod web;
 mod window;
@@ -90,6 +91,9 @@ async fn start() -> Result<()> {
     let app = Arc::new(App::new(dir, cfg, llm::client(), token, port));
     tokio::spawn(housekeeping(app.clone()));
     preview::start(&app).await?;
+    if listener.is_some() {
+        tokio::spawn(update::watch(app.clone()));
+    }
 
     let Some(listener) = listener else {
         let prompt = options.prompt.clone().unwrap_or_default();

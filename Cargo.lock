@@ -961,7 +961,7 @@ dependencies = [
 
 [[package]]
 name = "rcode"
-version = "0.5.3"
+version = "0.6.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -974,6 +974,7 @@ dependencies = [
  "percent-encoding",
  "regex",
  "reqwest",
+ "ring",
  "serde",
  "serde_json",
  "similar",

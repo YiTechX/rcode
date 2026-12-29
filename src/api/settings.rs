@@ -2,7 +2,7 @@
 use super::{fail, ok, R, S};
 use crate::config::{Config, McpServer, Project, Provider};
 use crate::policy::canon;
-use crate::{browser, commands, git, lang, llm, mcp, msg, shell, skills, usage, window, App};
+use crate::{browser, commands, git, lang, llm, mcp, msg, shell, skills, update, usage, window, App};
 use anyhow::Result;
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
@@ -33,6 +33,7 @@ pub fn router() -> Router<Arc<App>> {
         .route("/skills/install", post(install_skill))
         .route("/skills/:name", get(show_skill).delete(delete_skill))
         .route("/usage", get(show_usage))
+        .route("/update", get(update_status).post(update_now))
 }
 
 /// Changes the settings and saves them. If saving fails nothing changes.
@@ -422,6 +423,21 @@ async fn install_skill(State(app): S, Json(b): Json<FromGithub>) -> R {
 async fn delete_skill(State(app): S, Path(name): Path<String>) -> R {
     skills::delete(&app, &name)?;
     ok()
+}
+
+async fn update_status(State(app): S) -> R {
+    Ok(Json(update::status(&app)))
+}
+
+#[derive(Deserialize)]
+struct UpdateNow {
+    #[serde(default)]
+    install: bool,
+}
+
+async fn update_now(State(app): S, Json(b): Json<UpdateNow>) -> R {
+    update::check(&app, b.install).await?;
+    Ok(Json(update::status(&app)))
 }
 
 async fn show_usage(State(app): S) -> R {
