@@ -98,6 +98,10 @@ Her görev, değişikliklerini fark olarak gösterir. Tek dosyayı ya da hepsini
 
 Ajanın senin için hazırladığı dosyalar konuşmada kart olarak görünür; resim, ses ve video orada açılır. Görevin menüsünden projeyi zip yapabilir veya konuşmayı her tarayıcıda açılan bir sayfa olarak kaydedebilirsin. Zip'e, Git'in yok saydığı dosyalar ve `.env` gibi genelde anahtar tutan dosyalar girmez. Yine de göndermeden önce ikisine de göz at.
 
+## Hafıza, işçi ajanlar, telefon
+
+"Şunu hatırla" dersen sonraki görevler de bilir. Büyük işler aynı anda çalışan işçi ajanlara bölünebilir; bu daha çok belirteç harcar. Ayarlar, Telefon bölümündeki QR kodla aynı ağdaki telefondan görevleri izleyebilir, mesaj yazabilir, onay verebilir ve durdurabilirsin. Bağlantı şifrelenmez: yalnızca kendi ağında kullan.
+
 ## Güncellemeler
 
 RCode günde iki kez GitHub'a yeni sürüm var mı diye bakar ve varsa kurar; bir sonraki açılışta geçerli olur. İkisini de Ayarlar, Hakkında bölümünden kapatabilirsin.

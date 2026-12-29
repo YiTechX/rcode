@@ -39,7 +39,7 @@ macro_rules! texts {
 
 const SCRIPTS: &[(&str, &str, &[u8])] = texts!(JS, "js":
     "api.js" "changes.js" "commands.js" "composer.js" "dialogs.js" "dom.js" "files.js" "follow.js" "git.js"
-    "browser.js" "card.js" "connect.js" "home.js" "i18n.js" "main.js" "markdown.js" "palette.js" "panel.js" "pills.js"
+    "browser.js" "card.js" "connect.js" "home.js" "i18n.js" "main.js" "markdown.js" "palette.js" "phone.js" "panel.js" "pills.js"
     "preview.js" "services.js" "settings.js" "share.js" "shell.js" "sidebar.js" "state.js" "stream.js" "terminal.js" "thread.js" "update.js" "usage.js"
 );
 const STYLES: &[(&str, &str, &[u8])] =

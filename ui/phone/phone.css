@@ -1,0 +1,16 @@
+:root { color-scheme: light dark; --line: light-dark(#ddd, #2c2c2f); --box: light-dark(#f4f4f5, #1c1c1e) }
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+body { display: flex; flex-direction: column; height: 100dvh; background: light-dark(#fff, #131314); color: light-dark(#18181a, #ededef); font: 16px/1.5 system-ui, sans-serif }
+header, footer { display: flex; align-items: center; gap: 10px; padding: 10px 14px }
+header b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+main { flex: 1; overflow: auto; padding: 4px 14px 14px }
+button, textarea { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 10px; background: var(--box); padding: 8px 14px }
+textarea { flex: 1; resize: none; font-size: 16px }
+.task { display: block; width: 100%; margin-bottom: 8px; padding: 12px 14px; text-align: left }
+.task small, .step, .hint { display: block; opacity: .6; font-size: 13px }
+.msg { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere }
+.me { margin-left: 15%; padding: 9px 13px; border-radius: 12px; background: var(--box) }
+.card { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px }
+.card pre { max-height: 40dvh; overflow: auto; margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px }
+.card div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px }

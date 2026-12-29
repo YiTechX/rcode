@@ -62,6 +62,8 @@ pub enum Action {
     Interact,
     /// An MCP tool; there is no way to know what it does.
     External,
+    /// Adds a note that every later task reads, so the user is asked: a web page must not plant one.
+    Remember,
     /// No side effects: updating the plan, reading the page that is already open.
     Free,
 }
@@ -81,6 +83,7 @@ pub fn decide(mode: Mode, action: &Action, can_sandbox: bool) -> Verdict {
     match (mode, action) {
         (_, Free) | (Mode::Full, _) => Allow,
         (_, Read { inside: true }) => Allow,
+        (_, Remember) => Ask(pick("Sonraki görevler de okuyacak", "Later tasks will read it too")),
         (_, Read { inside: false }) => Ask(outside),
         (Mode::Plan, Navigate { .. }) => Ask(page),
         (Mode::Plan, Command { cmd }) if harmless(cmd) => Allow,

@@ -2,7 +2,7 @@
 use super::{fail, ok, R, S};
 use crate::config::{Config, McpServer, Project, Provider};
 use crate::policy::canon;
-use crate::{browser, commands, git, lang, llm, mcp, msg, shell, skills, update, usage, window, App};
+use crate::{browser, commands, git, lang, llm, mcp, msg, phone, shell, skills, update, usage, window, App};
 use anyhow::Result;
 use axum::extract::{Path, Query, State};
 use axum::http::HeaderMap;
@@ -34,6 +34,7 @@ pub fn router() -> Router<Arc<App>> {
         .route("/skills/:name", get(show_skill).delete(delete_skill))
         .route("/usage", get(show_usage))
         .route("/update", get(update_status).post(update_now))
+        .route("/phone", get(phone_status).post(phone_switch))
 }
 
 /// Changes the settings and saves them. If saving fails nothing changes.
@@ -438,6 +439,23 @@ struct UpdateNow {
 async fn update_now(State(app): S, Json(b): Json<UpdateNow>) -> R {
     update::check(&app, b.install).await?;
     Ok(Json(update::status(&app)))
+}
+
+async fn phone_status(State(app): S) -> R {
+    Ok(Json(phone::status(&app)))
+}
+
+#[derive(Deserialize)]
+struct Switch {
+    on: bool,
+}
+
+async fn phone_switch(State(app): S, Json(b): Json<Switch>) -> R {
+    match b.on {
+        true => phone::start(&app).await?,
+        false => phone::stop(&app),
+    }
+    Ok(Json(phone::status(&app)))
 }
 
 async fn show_usage(State(app): S) -> R {

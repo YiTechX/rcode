@@ -16,6 +16,8 @@ const TOOLS = {
   list_dir: ['folder', L('Klasöre bakıldı', 'Listed'), L('Klasöre bakılıyor', 'Listing')],
   search: ['search', L('Arandı', 'Searched'), L('Aranıyor', 'Searching')],
   explore: ['explore', L('Araştırıldı', 'Explored'), L('Araştırılıyor', 'Exploring')],
+  work: ['explore', L('İşçi ajan bitirdi', 'Helper finished'), L('İşçi ajan çalışıyor', 'Helper at work')],
+  remember: ['check', L('Hafızaya yazıldı', 'Remembered'), L('Hafızaya yazılıyor', 'Remembering')],
   skill: ['book', L('Beceri okundu', 'Loaded the skill'), L('Beceri okunuyor', 'Loading the skill')],
   write_file: ['edit', L('Yazıldı', 'Wrote'), L('Yazılıyor', 'Writing')],
   edit_file: ['edit', L('Düzenlendi', 'Edited'), L('Düzenleniyor', 'Editing')],
@@ -267,7 +269,7 @@ class Step {
       return;
     }
     if (m?.meta?.diff) parts.push(h('div.diff', { html: diffRows(m.meta.diff) }), h('button', { onclick: () => emit('file', a.path) }, L('Dosyayı aç', 'Open the file')));
-    else if (this.name === 'explore') parts.push(m ? h('div.md', { html: markdown(m.content) }) : h('pre', text || '…'));
+    else if (this.name === 'explore' || this.name === 'work') parts.push(m ? h('div.md', { html: markdown(m.content) }) : h('pre', text || '…'));
     else if (this.name === 'ask_user') parts.push(h('div.md', h('p', h('strong', a.question)), h('p', m?.content || '')));
     else parts.push(h('pre', text || '…'));
     more.replaceChildren(...parts);

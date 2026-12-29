@@ -54,6 +54,18 @@ fn all() -> &'static [Value] {
                 &["task"],
             ),
             t(
+                "work",
+                "A helper does a large, separate part (edits, commands). Several run at once; give each its own files.",
+                json!({"task": s("The part, and its files")}),
+                &["task"],
+            ),
+            t(
+                "remember",
+                "Save a preference or fact the user states.",
+                json!({"note": s(""), "everywhere": b("All projects")}),
+                &["note"],
+            ),
+            t(
                 "skill",
                 "Load the instructions of a skill from the <skills> list.",
                 json!({"name": s("Name of the skill")}),
@@ -151,7 +163,7 @@ fn all() -> &'static [Value] {
 /// Group a tool belongs to in the settings; empty for tools that are always on.
 fn group(name: &str) -> &'static str {
     match name {
-        "explore" => "explore",
+        "explore" | "work" => "explore",
         "ask_user" => "ask",
         n if n.starts_with("web_") => "web",
         n if n.starts_with("browser_") => "browser",
@@ -172,11 +184,16 @@ pub fn schema(cfg: &Config) -> Vec<Value> {
 pub fn reading_schema() -> Vec<Value> {
     all().iter().filter(|t| READING.iter().any(|n| t["name"] == *n)).cloned().collect()
 }
+/// Definitions for the helpers behind `work`: they cannot start helpers of their own.
+pub fn working_schema() -> Vec<Value> {
+    all().iter().filter(|t| WORKING.iter().any(|n| t["name"] == *n)).cloned().collect()
+}
+pub const WORKING: &[&str] = &["read_file", "list_dir", "search", "write_file", "edit_file", "run_command"];
 pub const READING: &[&str] = &["read_file", "list_dir", "search"];
 
 /// Tools without side effects in the workspace; neighbouring calls of these run at the same time.
 pub fn parallel(name: &str) -> bool {
-    READING.contains(&name) || matches!(name, "skill" | "explore" | "web_fetch" | "web_search")
+    READING.contains(&name) || matches!(name, "skill" | "explore" | "work" | "web_fetch" | "web_search")
 }
 
 // ---------- before running ----------
@@ -330,6 +347,11 @@ pub fn prepare(
                 "search".into(),
             )
         }
+        "remember" => {
+            let note = arg(a, "note")?;
+            let title = msg!("Hafızaya yazılacak", "Saves to memory");
+            new(Action::Remember, title, note.into(), "remember".into())
+        }
         "browser_click" => {
             let d = format!("{}: {target} ({page_host})", msg!("Tıkla", "Click"));
             new(Action::Interact, browser, d, format!("web:{page_host}"))
@@ -348,7 +370,7 @@ pub fn prepare(
             new(Action::Interact, title, c.into(), format!("js:{page_host}:{c}"))
         }
         "browser_read" | "browser_scroll" | "browser_screenshot" | "update_plan" | "explore" | "ask_user"
-        | "skill" => new(Action::Free, name.into(), String::new(), String::new()),
+        | "work" | "skill" => new(Action::Free, name.into(), String::new(), String::new()),
         n if n.starts_with("mcp__") => {
             let title = n.splitn(3, "__").skip(1).collect::<Vec<_>>().join(" / ");
             new(Action::External, title, serde_json::to_string_pretty(a)?, format!("mcp:{n}"))
@@ -478,6 +500,11 @@ pub async fn execute(cx: &Cx<'_>, name: &str, a: &Value) -> Result<Output> {
         "write_file" | "edit_file" => write(cx, name, a),
         "skill" => Ok(Output::new(crate::skills::load(cx.app, cx.ws, arg(a, "name")?)?, Value::Null)),
         "run_command" => command(cx, a).await,
+        "remember" => {
+            let everywhere = a["everywhere"].as_bool().unwrap_or(false);
+            cx.app.remember(cx.session, arg(a, "note")?, everywhere)?;
+            Ok(Output::new(String::from("Saved"), Value::Null))
+        }
         "update_plan" => {
             let steps: Vec<Step> = serde_json::from_value(a["steps"].clone())
                 .context("steps must be a list of {text, state}")?;
@@ -703,6 +730,7 @@ mod tests {
                 "read_file",
                 "list_dir",
                 "search",
+                "remember",
                 "skill",
                 "write_file",
                 "edit_file",

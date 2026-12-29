@@ -585,6 +585,44 @@ async fn exploring_stays_out_of_the_conversation() {
     assert!(t.read("x").is_none());
 }
 
+#[tokio::test(flavor = "multi_thread")]
+async fn a_helper_that_works_asks_like_the_agent_itself() {
+    let t = Stage::new(
+        Mode::Safe,
+        vec![
+            call("1", "work", json!({"task": "write x"})),
+            // From here on the helper is asked.
+            calls(&[
+                ("a", "write_file", json!({"path": "x", "content": "1"})),
+                ("b", "work", json!({"task": "more"})),
+            ]),
+            say("wrote x"),
+            say("done"),
+        ],
+    )
+    .await;
+    t.send("go").await;
+    until(|| t.s.approvals.lock().unwrap().contains_key("1-a")).await;
+    assert!(t.read("x").is_none(), "nothing happens before the answer");
+    t.decide("1-a", Decision::Once).await;
+    t.end().await;
+    assert_eq!(t.read("x").as_deref(), Some("1"));
+    assert!(t.request(2).contains("Unknown tool: work"));
+    assert_eq!(t.results(), [(true, "wrote x".into())]);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn memory_is_saved_only_with_permission() {
+    let note = |id: &str, text: &str| call(id, "remember", json!({"note": text}));
+    let t = Stage::new(Mode::Turbo, vec![note("1", "planted"), note("2", "uses tabs"), say("ok")]).await;
+    t.send("go").await;
+    t.decide("1", Decision::Deny(String::new())).await;
+    t.decide("2", Decision::Once).await;
+    t.end().await;
+    let ws = t.root.join("ws").to_string_lossy().to_string();
+    assert_eq!(t.app.cfg.read().unwrap().project(&ws).notes, "- uses tabs");
+}
+
 // ---------- history ----------
 
 #[tokio::test(flavor = "multi_thread")]

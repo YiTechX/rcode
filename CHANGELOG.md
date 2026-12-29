@@ -1,5 +1,11 @@
 # Changes
 
+## 0.7.0
+
+- Memory: the agent can note a preference or a fact for later tasks. It asks first; the notes are under Settings, Project and Model.
+- Helpers: large jobs can be split among several agents that work at the same time, under the same permissions.
+- Phone: watch tasks, write, approve and stop from a phone in the same network. Off until you switch it on under Settings, Phone.
+
 ## 0.6.0
 
 - RCode tells you about new versions and installs them by itself; they apply the next time it opens. A download is only installed if its checksum matches the one GitHub names and the new program runs. Both can be switched off under Settings, About.

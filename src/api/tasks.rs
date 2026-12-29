@@ -255,27 +255,7 @@ async fn compact(State(app): S, Path(id): Path<String>, Json(b): Json<Text>) -> 
 /// Saves a note for the project; the running conversation hears about it with the next message.
 async fn remember(State(app): S, Path(id): Path<String>, Json(b): Json<Text>) -> R {
     let s = app.session(&id)?;
-    let note = b.text.trim().to_string();
-    if note.is_empty() {
-        return fail(msg!("Hatırlanacak notu yaz", "Write what to remember"));
-    }
-    let ws = {
-        let d = s.data.lock().unwrap();
-        // A separate copy shares the notes of the project it was made from.
-        if d.origin.is_empty() {
-            d.workspace.clone()
-        } else {
-            d.origin.clone()
-        }
-    };
-    let mut c = app.cfg.write().unwrap();
-    let mut new = c.clone();
-    let notes = &mut new.projects.entry(ws).or_default().notes;
-    *notes = format!("{}\n- {note}", notes.trim_end()).trim_start().into();
-    new.save(&app.dir)?;
-    *c = new;
-    s.fresh_notes.lock().unwrap().push(note);
-    app.emit(json!({"t": "config", "config": c.public()}));
+    app.remember(&s, &b.text, false)?;
     ok()
 }
 

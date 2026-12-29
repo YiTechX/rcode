@@ -98,6 +98,10 @@ Every task shows its changes as a diff. Undo one file or all of them, or click a
 
 Files the agent makes for you appear as cards in the conversation; pictures, sound and video play there. The menu of a task packs the project as a zip archive or saves the conversation as a page that opens in any browser. The archive leaves out ignored files and files that usually hold keys, such as `.env`. Look through both before you send them.
 
+## Memory, helpers, phone
+
+Say "remember that ..." and later tasks know it. Large jobs can be split among helper agents, which costs more tokens. Under Settings, Phone a QR code lets a phone in the same network watch tasks, write, approve and stop. The connection is not encrypted: use it in your own network only.
+
 ## Updates
 
 RCode asks GitHub twice a day whether there is a new version and, by default, installs it; it applies the next time RCode opens. Switch either off under Settings, About.

@@ -33,6 +33,8 @@ pub struct App {
     /// Open windows.
     pub clients: AtomicUsize,
     pub update: Mutex<crate::update::Status>,
+    /// The server for a phone, while it is switched on.
+    pub phone: Mutex<Option<crate::phone::Phone>>,
 }
 
 impl App {
@@ -50,6 +52,7 @@ impl App {
             mcp: Default::default(),
             usage: Default::default(),
             update: Default::default(),
+            phone: Default::default(),
             token,
             port,
             clients: Default::default(),
@@ -58,6 +61,37 @@ impl App {
 
     pub fn emit(&self, v: Value) {
         let _ = self.tx.send(v.to_string().into());
+    }
+
+    /// Adds a note to the memory of the project, or to the instructions that go with every project.
+    pub fn remember(&self, s: &crate::session::Session, note: &str, everywhere: bool) -> anyhow::Result<()> {
+        let note = note.split_whitespace().collect::<Vec<_>>().join(" ");
+        if note.is_empty() {
+            anyhow::bail!(crate::msg!("Hatırlanacak notu yaz", "Write what to remember"));
+        }
+        let ws = {
+            let d = s.data.lock().unwrap();
+            // A separate copy shares the notes of the project it was made from.
+            if d.origin.is_empty() {
+                d.workspace.clone()
+            } else {
+                d.origin.clone()
+            }
+        };
+        let mut c = self.cfg.write().unwrap();
+        let mut new = c.clone();
+        let text = match everywhere {
+            true => &mut new.instructions,
+            false => &mut new.projects.entry(ws).or_default().notes,
+        };
+        if !text.lines().any(|l| l.trim_start_matches("- ") == note) {
+            *text = format!("{}\n- {note}", text.trim_end()).trim_start().into();
+            new.save(&self.dir)?;
+            *c = new;
+            s.fresh_notes.lock().unwrap().push(note);
+            self.emit(json!({"t": "config", "config": c.public()}));
+        }
+        Ok(())
     }
 
     /// Short message in the corner of the window.

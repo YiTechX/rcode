@@ -6,6 +6,7 @@ import { L, short } from './i18n.js';
 import { current, emit, home, MODES, modeIcon, price, project, S, saveConfig, saveProject } from './state.js';
 import { loadCommands } from './commands.js';
 import { drawUpdate } from './update.js';
+import { phonePage } from './phone.js';
 import { connector } from './connect.js';
 import { cleanKey, glyph, serviceAt } from './services.js';
 import { markdown } from './markdown.js';
@@ -303,6 +304,8 @@ const PAGES = {
       h('p.hint', L('Projedeki ve ana klasöründeki .agents/skills ve .claude/skills klasörleri kendiliğinden bulunur.', 'Folders called .agents/skills and .claude/skills in the project and in your home folder are found by themselves.')),
     ];
   }],
+
+  phone: ['out', L('Telefon', 'Phone'), phonePage],
 
   usage: ['chart', L('Kullanım', 'Usage'), () => {
     const root = h('div.usage');

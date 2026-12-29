@@ -1,6 +1,6 @@
 [package]
 name = "rcode"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2021"
 rust-version = "1.89"
 description = "A coding agent that runs on your computer, with your own model provider"
@@ -19,6 +19,7 @@ hyper = { version = "1", features = ["client", "http1"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 ignore = "0.4"
 percent-encoding = "2"
+qrcodegen = "1"
 regex = "1"
 ring = "0.17"
 reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls-native-roots", "http2"] }

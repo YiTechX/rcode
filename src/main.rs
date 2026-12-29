@@ -19,6 +19,7 @@ mod git;
 mod lang;
 mod llm;
 mod mcp;
+mod phone;
 mod policy;
 mod preview;
 mod projects;
