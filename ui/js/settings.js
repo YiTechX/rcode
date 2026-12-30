@@ -8,6 +8,7 @@ import { loadCommands } from './commands.js';
 import { drawUpdate } from './update.js';
 import { phonePage } from './phone.js';
 import { refreshLook } from './look.js';
+import { PETS, drawPet, picture } from './pet.js';
 import { connector } from './connect.js';
 import { cleanKey, glyph, serviceAt } from './services.js';
 import { markdown } from './markdown.js';
@@ -332,6 +333,15 @@ const PAGES = {
         }))),
         line(L('Özel görünüm', 'Own look'), L('“Temayı pembe yap” veya “bana bir evcil hayvan ekle” diye yazman yeter.', 'Just write “make the theme pink” or “add me a pet”.'),
           h('button.btn.small', { onclick: guard(async () => { await api('/look/reset', {}); await refreshLook(); toast(L('Varsayılan görünüme dönüldü', 'Back to the default look')); }) }, L('Sıfırla', 'Reset')))),
+      group(h('div.pets', ...['', ...Object.keys(PETS)].map(name => h('button', {
+        'aria-pressed': String((S.cfg.pet || '') === name),
+        onclick: guard(async e => {
+          const chosen = e.currentTarget;
+          await saveConfig({ pet: name });
+          for (const b of chosen.parentNode.children) b.setAttribute('aria-pressed', String(b === chosen));
+          drawPet();
+        }),
+      }, name ? h('img', { src: picture(name), alt: '', width: 48, height: 48 }) : h('span', { style: 'height:48px;line-height:48px' }, '–'), name ? PETS[name][0] : L('Yok', 'None'))))),
       group(
         line('Discord', L('Profilinde RCode’un ne yaptığını, modeli, plan ilerlemesini ve değişen dosya sayısını gösterir. Dosya adları ve görevin yazıları hiç paylaşılmaz. discord.com/developers adresinde RCode adlı bir uygulama açıp Application ID’sini yapıştır; boşsa kapalıdır.', 'Shows on your profile what RCode is doing, the model, the plan’s progress and how many files changed, never file names or the text of a task. Make an application called RCode at discord.com/developers and paste its Application ID; empty means off.'),
           h('input.input.short.id', { value: S.cfg.discord_app || '', inputMode: 'numeric', placeholder: 'Application ID', 'aria-label': 'Discord Application ID', onchange: guard(async e => saveConfig({ discord_app: e.target.value.replace(/\D/g, '') })) })),

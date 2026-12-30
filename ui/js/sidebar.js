@@ -7,6 +7,7 @@ import { home, on, openTask, S } from './state.js';
 import { asMarkdown } from './thread.js';
 import { startUpdates } from './update.js';
 import { startLook } from './look.js';
+import { drawPet } from './pet.js';
 import { conversationPage } from './share.js';
 
 const MOD = navigator.platform.startsWith('Mac') ? '⌘' : 'Ctrl ';
@@ -155,6 +156,7 @@ export function startSidebar({ settings, palette }) {
   );
   startUpdates();
   startLook();
+  drawPet();
   on('tasks', render);
   on('open', render);
   // In a small window it lies above the page and has done its job once something was picked.

@@ -162,6 +162,8 @@ pub struct Config {
     pub look_script: String,
     /// Number of the Discord application under whose name RCode shows as activity; empty: not at all.
     pub discord_app: String,
+    /// The companion in the side bar; empty: none.
+    pub pet: String,
     /// What the Discord status shows, of `doing`, `model`, `plan`, `files`, `tasks`, `project`, `time`,
     /// `logo` and `buttons`.
     pub discord_show: Vec<String>,
@@ -203,6 +205,7 @@ impl Default for Config {
             auto_update: true,
             look_script: String::new(),
             discord_app: String::new(),
+            pet: String::new(),
             // The name of the project only when the user wants it.
             discord_show: ["doing", "model", "plan", "files", "tasks", "time", "logo", "buttons"]
                 .map(String::from)

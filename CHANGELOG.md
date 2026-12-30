@@ -1,5 +1,10 @@
 # Changes
 
+## 0.10.0
+
+- Companions: pick one of eight under Settings, Appearance; it hops while a task runs.
+- Helpers now use the model of the task, know the shell and the project's instructions, and report back when they run out of steps.
+
 ## 0.9.1
 
 - A thought that comes as a short summary shows that sentence instead of "Thought", and summaries that arrived stuck together are set apart.
