@@ -2,7 +2,7 @@
 
 ## 0.10.1
 
-- Companions are drawn in much more detail: depth, a bright rim, cheeks, blinking and something of their own each.
+- Companions are redrawn: one flat colour, a soft rim, a shape of their own and a face of two strokes.
 
 ## 0.10.0
 
