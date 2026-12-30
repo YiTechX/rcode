@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.1
+
+- A thought that comes as a short summary shows that sentence instead of "Thought", and summaries that arrived stuck together are set apart.
+
 ## 0.9.0
 
 - Discord status: enter a Discord application ID under Settings, Appearance, and your profile shows what RCode is doing, the model, plan progress and changed files, with buttons to get RCode. Off by default; you choose what it shows, and file names and task text are never sent.

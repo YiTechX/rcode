@@ -158,13 +158,29 @@ function foldRow(glyph, name, what, fillMore) {
   return { node, end, more, title, target };
 }
 
+/** What a thought is about, in one line: the newest heading of a summary, or all of a short thought. */
+const apart = text => text.replace(/\*\*\*\*/g, '**\n\n**');
+
+function gist(raw) {
+  const text = apart(raw);
+  const heading = [...text.matchAll(/^\s*(?:#{1,4} +(.+)|\*\*(.+?)\*\*)\s*$/gm)].pop();
+  const short = text.trim().length <= 120 && !text.trim().includes('\n') && text.trim();
+  return (heading?.[1] || heading?.[2] || short || '').replace(/[*_`]/g, '').trim();
+}
+
 /** What the model thinks. Opened while it is still thinking, it can be read along. */
 class Thought {
   constructor(text) {
     this.text = text || '';
     Object.assign(this, foldRow('brain', text ? L('Düşündü', 'Thought') : L('Düşünüyor', 'Thinking'), '', () => this.draw()));
     this.begun = text ? 0 : Date.now();
+    this.title.classList.add('cut');
+    this.name(text ? L('Düşündü', 'Thought') : L('Düşünüyor', 'Thinking'));
     group().add(this.node);
+  }
+
+  name(otherwise) {
+    this.title.textContent = gist(this.text) || otherwise;
   }
 
   push(piece) {
@@ -174,7 +190,7 @@ class Thought {
 
   finish(text = this.text) {
     this.text = text;
-    this.title.textContent = L('Düşündü', 'Thought');
+    this.name(L('Düşündü', 'Thought'));
     this.end.textContent = '';
     this.begun = 0;
     this.draw();
@@ -183,7 +199,8 @@ class Thought {
   draw() {
     clearTimeout(this.timer);
     this.timer = 0;
-    if (this.node.classList.contains('open')) this.more.replaceChildren(h('div.md', { html: markdown(this.text) }));
+    this.name(this.begun ? L('Düşünüyor', 'Thinking') : L('Düşündü', 'Thought'));
+    if (this.node.classList.contains('open')) this.more.replaceChildren(h('div.md', { html: markdown(apart(this.text)) }));
   }
 }
 
