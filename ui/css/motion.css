@@ -79,7 +79,7 @@
 #pet { align-self: center; flex: none; padding: 0 0 4px }
 #pet img { display: block; transform-origin: 50% 100%; animation: breathe 3.2s ease-in-out infinite }
 body:has(.live:not(.off)) #pet img { animation: hop .7s ease-in-out infinite }
-.pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; padding: 12px }
+.pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; padding: 12px }
 .pets button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 10px; font-size: 12px; color: var(--tx2) }
 .pets button:hover { background: var(--fill1) }
 .pets button[aria-pressed=true] { background: var(--fill2); color: var(--tx) }

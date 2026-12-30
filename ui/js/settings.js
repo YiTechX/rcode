@@ -341,7 +341,7 @@ const PAGES = {
           for (const b of chosen.parentNode.children) b.setAttribute('aria-pressed', String(b === chosen));
           drawPet();
         }),
-      }, name ? h('img', { src: picture(name), alt: '', width: 48, height: 48 }) : h('span', { style: 'height:48px;line-height:48px' }, '–'), name ? PETS[name][0] : L('Yok', 'None'))))),
+      }, name ? h('img', { src: picture(name), alt: '', width: 64, height: 64 }) : h('span', { style: 'height:64px;line-height:64px' }, '–'), name ? PETS[name][0] : L('Yok', 'None'))))),
       group(
         line('Discord', L('Profilinde RCode’un ne yaptığını, modeli, plan ilerlemesini ve değişen dosya sayısını gösterir. Dosya adları ve görevin yazıları hiç paylaşılmaz. discord.com/developers adresinde RCode adlı bir uygulama açıp Application ID’sini yapıştır; boşsa kapalıdır.', 'Shows on your profile what RCode is doing, the model, the plan’s progress and how many files changed, never file names or the text of a task. Make an application called RCode at discord.com/developers and paste its Application ID; empty means off.'),
           h('input.input.short.id', { value: S.cfg.discord_app || '', inputMode: 'numeric', placeholder: 'Application ID', 'aria-label': 'Discord Application ID', onchange: guard(async e => saveConfig({ discord_app: e.target.value.replace(/\D/g, '') })) })),

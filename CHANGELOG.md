@@ -1,5 +1,9 @@
 # Changes
 
+## 0.10.1
+
+- Companions are drawn in much more detail: depth, a bright rim, cheeks, blinking and something of their own each.
+
 ## 0.10.0
 
 - Companions: pick one of eight under Settings, Appearance; it hops while a task runs.
