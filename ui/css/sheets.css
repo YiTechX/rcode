@@ -65,6 +65,7 @@ button.setting:hover { background: var(--fill1) }
 .setting > svg.glyph { width: 18px; height: 18px }
 .setting > button.grow { min-width: 0 }
 .input.short { width: 92px; text-align: right }
+.input.short.id { width: 200px }
 .pick { max-width: 230px; border: 1px solid var(--line); color: var(--tx) }
 .choose { display: flex }
 

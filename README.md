@@ -106,6 +106,10 @@ Say "remember that ..." and later tasks know it. Large jobs can be split among h
 
 Ask for it: "make the theme pink", "add a cat that walks along the bottom". RCode writes `~/RCode-tema/custom.css` and the window changes at once. For new behaviour it writes `custom.js`; the window shows you the code and runs it only if you allow it, because it has all the rights of the window. Reset under Settings, Appearance.
 
+## Discord status
+
+Make an application called RCode at discord.com/developers and paste its Application ID under Settings, Appearance. You choose what your profile shows; file names and the text of a task are never sent.
+
 ## Updates
 
 RCode asks GitHub twice a day whether there is a new version and, by default, installs it; it applies the next time RCode opens. Switch either off under Settings, About.

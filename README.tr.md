@@ -106,6 +106,10 @@ Ajanın senin için hazırladığı dosyalar konuşmada kart olarak görünür; 
 
 "Temayı pembe yap", "altta yürüyen bir kedi ekle" demen yeter. RCode `~/RCode-tema/custom.css` dosyasını yazar ve pencere hemen değişir. Yeni davranış gerekiyorsa `custom.js` yazar; bu kod pencerenin bütün yetkisine sahip olduğu için önce sana gösterilir ve yalnızca izin verirsen çalışır. Ayarlar, Görünüm bölümünden sıfırlanır.
 
+## Discord durumu
+
+discord.com/developers adresinde RCode adlı bir uygulama aç ve Application ID'sini Ayarlar, Görünüm bölümüne yapıştır. Profilinde neyin görüneceğini sen seçersin; dosya adları ve görevin yazıları hiç gönderilmez.
+
 ## Güncellemeler
 
 RCode günde iki kez GitHub'a yeni sürüm var mı diye bakar ve varsa kurar; bir sonraki açılışta geçerli olur. İkisini de Ayarlar, Hakkında bölümünden kapatabilirsin.

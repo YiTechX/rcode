@@ -160,6 +160,11 @@ pub struct Config {
     pub auto_update: bool,
     /// Checksum of the own script of the window that the user has allowed to run.
     pub look_script: String,
+    /// Number of the Discord application under whose name RCode shows as activity; empty: not at all.
+    pub discord_app: String,
+    /// What the Discord status shows, of `doing`, `model`, `plan`, `files`, `tasks`, `project`, `time`,
+    /// `logo` and `buttons`.
+    pub discord_show: Vec<String>,
     pub workspaces: Vec<String>,
     pub projects: BTreeMap<String, Project>,
 }
@@ -197,6 +202,11 @@ impl Default for Config {
             update_check: true,
             auto_update: true,
             look_script: String::new(),
+            discord_app: String::new(),
+            // The name of the project only when the user wants it.
+            discord_show: ["doing", "model", "plan", "files", "tasks", "time", "logo", "buttons"]
+                .map(String::from)
+                .into(),
             workspaces: vec![],
             projects: Default::default(),
         }

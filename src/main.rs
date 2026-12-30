@@ -15,6 +15,7 @@ mod cli;
 mod commands;
 mod config;
 mod detect;
+mod discord;
 mod git;
 mod lang;
 mod llm;
@@ -94,6 +95,7 @@ async fn start() -> Result<()> {
     preview::start(&app).await?;
     if listener.is_some() {
         tokio::spawn(update::watch(app.clone()));
+        tokio::spawn(discord::watch(app.clone()));
     }
 
     let Some(listener) = listener else {

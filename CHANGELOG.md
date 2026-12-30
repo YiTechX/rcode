@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9.0
+
+- Discord status: enter a Discord application ID under Settings, Appearance, and your profile shows what RCode is doing, the model, plan progress and changed files, with buttons to get RCode. Off by default; you choose what it shows, and file names and task text are never sent.
+
 ## 0.8.0
 
 - RCode can change its own look: ask for a colour theme or a little pet. It writes `~/RCode-tema/custom.css`, which applies at once. For new behaviour it can also write `custom.js`, which runs only after you have seen it and allowed it. Settings, Appearance resets both.
