@@ -307,7 +307,7 @@ const PAGES = {
     ];
   }],
 
-  phone: ['out', L('Telefon', 'Phone'), phonePage],
+  phone: ['phone', L('Telefon', 'Phone'), phonePage],
 
   usage: ['chart', L('Kullanım', 'Usage'), () => {
     const root = h('div.usage');

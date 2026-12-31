@@ -2,13 +2,14 @@
 
 #side { z-index: 20; display: flex; flex-direction: column; width: 264px; flex: none; background: var(--side) }
 .noside #side { position: absolute; inset: 0 auto 0 0; visibility: hidden }
-.brand { display: flex; align-items: center; height: 48px; flex: none; padding: 0 8px 0 18px; font-size: 15px; font-weight: 600 }
+.brand { display: flex; align-items: center; gap: 10px; height: 56px; flex: none; padding: 0 8px 0 16px; font-size: 15px; font-weight: 600 }
 .brand span { flex: 1 }
 .nav, .foot { padding: 4px 8px }
 .nav button, .foot button { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; padding: 0 10px; border-radius: 8px }
 .nav button svg.i, .foot button svg.i { color: var(--tx2) }
 .nav button:hover, .foot button:hover { background: var(--fill1) }
 .nav kbd { margin-left: auto }
+.label { flex: none; margin: 8px 8px 0; padding: 14px 10px 0; border-top: 1px solid var(--line); color: var(--tx2); font-size: 13px; font-weight: 500 }
 .tasks { flex: 1; overflow: auto; padding: 4px 8px 12px }
 .proj { display: flex; align-items: center; width: 100%; height: 30px; margin-top: 12px; padding: 0 3px 0 10px; color: var(--tx3); font-size: 13px }
 .proj .ib { opacity: 0 }
@@ -29,7 +30,10 @@
 
 /* ---------- canvas ---------- */
 
-#main { position: relative; display: flex; flex-direction: column; flex: 1; min-width: 0 }
+/* The page lies as a framed sheet on the colour of the side bar. */
+body { background: var(--side) }
+#main { position: relative; isolation: isolate; display: flex; flex-direction: column; flex: 1; min-width: 0; margin: 8px 8px 8px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); overflow: clip }
+.noside #main { margin-left: 8px }
 .top { display: flex; align-items: center; gap: 2px; height: 48px; flex: none; padding: 0 8px }
 .opener { display: none }
 .noside .opener { display: grid }
@@ -44,12 +48,12 @@
 .dock { position: relative; flex: none; padding: 0 calc(24px + var(--bar, 0px)) 16px }
 .dock > * { max-width: 760px; margin-inline: auto }
 .compose { position: relative }
-.comp { border: 1px solid var(--line); border-radius: 16px; background: var(--box) }
+.comp { border: 1px solid var(--line); border-radius: 18px; background: var(--box) }
 .comp:focus-within { border-color: var(--fill3) }
 .comp textarea { display: block; width: 100%; min-height: 48px; max-height: 40vh; padding: 14px 16px 4px; resize: none; font-size: 15px; line-height: 1.5 }
 .comp .bar { display: flex; align-items: center; gap: 2px; padding: 4px 8px 8px }
 .comp.drop { border-color: var(--link) }
-.send { display: grid; place-items: center; width: 32px; height: 32px; margin-left: 6px; flex: none; border-radius: 9px; background: var(--main); color: var(--on-main) }
+.send { display: grid; place-items: center; width: 32px; height: 32px; margin-left: 6px; flex: none; border-radius: 50%; background: var(--main); color: var(--on-main) }
 .send:hover:not(:disabled) { background: var(--main-hover) }
 .send:disabled { background: var(--fill2); color: var(--tx3); opacity: 1 }
 .send.halt::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: currentColor }
@@ -111,5 +115,6 @@
   #side { position: fixed; inset: 0 auto 0 0; box-shadow: var(--lift) }
   .suggest button { grid-template-columns: 1fr; gap: 0 }
   .title span { display: none }
+  #main, .noside #main { margin: 0; border: 0; border-radius: 0 }
 }
 #side .foot .update { color: var(--link) }

@@ -203,7 +203,7 @@ export function start(info) {
   theme();
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', theme);
   if (innerWidth <= 900) document.body.classList.add('noside');
-  startSidebar({ settings: () => openSettings(), palette: openPalette });
+  startSidebar({ settings: page => openSettings(page), palette: openPalette });
   startPanel();
   on('open', draw);
   on('task', () => {

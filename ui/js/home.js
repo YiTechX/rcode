@@ -24,13 +24,19 @@ const NEW = [
 ];
 
 const ideas = () => (S.folder ? CODE : NEW).map(([sign, name, command, about]) =>
-  h('button', { onclick: () => fill(command + ' ') }, icon(sign), h('b', name), h('span.cut', about), h('kbd', command)));
+  h('button', { onclick: () => fill(command + ' '), title: `${about} (${command})` }, icon(sign), name));
+
+function greeting() {
+  const hour = new Date().getHours();
+  const hello = hour >= 5 && hour < 11 ? L('Günaydın!', 'Good morning!') : hour >= 11 && hour < 18 ? L('İyi günler!', 'Good afternoon!') : L('İyi akşamlar!', 'Good evening!');
+  return `${hello} ${L('Ne yapalım?', 'What’s next?')}`;
+}
 
 export function drawHome(root) {
   if (!S.cfg.providers.length) return drawFirst(root);
   root.replaceChildren(h('div.home',
-    h('h1', L('Ne yapalım?', 'What’s next?')),
-    createComposer(), folderRow(),
+    h('h1', greeting()),
+    h('div.ledge', folderRow(), createComposer()),
     h('div.ideas', ideas())));
   focusComposer();
 }

@@ -8,11 +8,11 @@
 
 :root {
   color-scheme: dark;
-  --bg: #131314;
-  --side: #0c0c0d;
+  --bg: #000;
+  --side: #070708;
   /* Boxes on the page, and what opens above it. */
-  --box: #1b1b1d;
-  --pop: #212123;
+  --box: #0f0f11;
+  --pop: #18181b;
   --fill1: rgba(255, 255, 255, .05);
   --fill2: rgba(255, 255, 255, .09);
   --fill3: rgba(255, 255, 255, .15);

@@ -147,12 +147,15 @@ function render() {
 
 export function startSidebar({ settings, palette }) {
   $('#side').append(
-    h('div.brand', h('span', 'RCode'), iconButton('side', L('Kenar çubuğunu gizle', 'Hide the sidebar') + ` (${MOD}B)`, toggleSidebar)),
+    h('div.brand', h('img', { src: '/icon.svg', alt: '', width: 24, height: 24 }), h('span', 'RCode'), iconButton('side', L('Kenar çubuğunu gizle', 'Hide the sidebar') + ` (${MOD}B)`, toggleSidebar)),
     h('div.nav',
       h('button', { onclick: () => newTask() }, icon('edit'), L('Yeni görev', 'New task'), h('kbd', MOD + 'N')),
-      h('button', { onclick: palette }, icon('search'), L('Ara', 'Search'), h('kbd', MOD + 'K'))),
+      h('button', { onclick: palette }, icon('search'), L('Ara', 'Search'), h('kbd', MOD + 'K')),
+      h('button', { onclick: () => settings('skills') }, icon('book'), L('Beceriler', 'Skills')),
+      h('button', { onclick: () => settings('phone') }, icon('phone'), L('Telefon', 'Phone'))),
+    h('div.label', L('Görevler', 'Tasks')),
     h('div.tasks'),
-    h('div.foot', h('button', { onclick: settings }, icon('gear'), L('Ayarlar', 'Settings'))),
+    h('div.foot', h('button', { onclick: () => settings() }, icon('gear'), L('Ayarlar', 'Settings'))),
   );
   startUpdates();
   startLook();

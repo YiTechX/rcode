@@ -1,5 +1,9 @@
 # Changes
 
+## 0.11.0
+
+- A new look: black, the page as a framed sheet, a greeting in the middle, the folder joined to the message box, suggestions as small buttons, and skills and phone in the side bar.
+
 ## 0.10.1
 
 - Companions are redrawn: one flat colour, a soft rim, a shape of their own and a face of two strokes.
