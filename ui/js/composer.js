@@ -404,7 +404,8 @@ function approvalCard(c) {
     { icon: 'check', label: L('Bu görevde hep izin ver', 'Always allow in this task'), run: () => decide(c.id, 'always') },
     rule && { icon: 'folder', label: L('Bu projede hep izin ver', 'Always allow in this project'), about: rule, run: () => decide(c.id, 'project', { rule }) },
   ]);
-  return h('div.card', { 'data-id': c.id },
+  // Turbo only asks about what can do harm, so there the reason is a warning.
+  return h('div.card', { 'data-id': c.id, class: setup().mode === 'turbo' && 'risk' },
     h('div.head', icon(command ? 'terminal' : diff ? 'edit' : c.tool.startsWith('browser') || c.tool.startsWith('web') ? 'globe' : 'warn'), h('span.cut', c.title), h('small', c.why)),
     c.detail && (diff ? h('div.diff', { html: diffRows(c.detail) }) : h('pre', c.detail)),
     h('div.acts',

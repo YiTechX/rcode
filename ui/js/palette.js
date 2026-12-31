@@ -55,6 +55,7 @@ export function openPalette() {
       [L('Konuşmalarda', 'In conversations'), found.filter(f => !listed.has(f.id)).map(f => row('search', S.tasks.get(f.id)?.title || '', f.line, () => openTask(f.id)))],
     ] : [
       ['', [row('edit', L('Yeni görev', 'New task'), '', () => openTask(null)), row('gear', L('Ayarlar', 'Settings'), '', () => emit('settings'))]],
+      [L('Sayfalar', 'Pages'), [['key', L('Sağlayıcılar', 'Providers'), 'providers'], ['book', L('Beceriler', 'Skills'), 'skills'], ['brush', L('Görünüm', 'Appearance'), 'look'], ['chart', L('Kullanım', 'Usage'), 'usage']].map(([glyph, name, page]) => row(glyph, name, '', () => emit('settings', page)))],
       [L('Son görevler', 'Recent tasks'), tasks.slice(0, 7).map(task)],
     ];
     list.replaceChildren(...groups.filter(([, rows]) => rows.length).flatMap(([label, rows]) => [label && h('h6', label), ...rows]).filter(Boolean));

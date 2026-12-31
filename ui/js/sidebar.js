@@ -136,6 +136,7 @@ function render() {
     pinned.length ? group('*', L('Sabitlenen', 'Pinned'), pinned) : [],
     [...folders].map(([f, tasks]) => group(f, label(f), tasks, { folder: f })),
   ].flat(3).filter(Boolean));
+  if (!all.length) list.append(h('p', L('Henüz görev yok', 'No tasks yet')));
   list.scrollTop = top;
   for (const e of rows()) {
     if (old.has(e.dataset.id)) travel(e, old.get(e.dataset.id));

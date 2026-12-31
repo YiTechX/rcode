@@ -5,7 +5,7 @@ import { guard, toast } from './dialogs.js';
 import { L } from './i18n.js';
 import { current, emit, home, on, openTask, S, send } from './state.js';
 import { allowFirst, createComposer, drawCards, fill, focusComposer, stop } from './composer.js';
-import { createThread, drawThread, settle, threadAtEnd, threadEvent, tick, toEnd } from './thread.js';
+import { createThread, drawThread, markAsking, settle, threadAtEnd, threadEvent, tick, toEnd } from './thread.js';
 import { newTask, startSidebar, taskMenu, toggleSidebar } from './sidebar.js';
 import { drawHome } from './home.js';
 import { drawPills } from './pills.js';
@@ -48,6 +48,7 @@ function draw() {
 
 /** Everything above the composer. It takes its room from the conversation. */
 function drawDock() {
+  markAsking();
   drawCards(dock.firstChild);
   drawPills(dock.firstChild);
   settle();

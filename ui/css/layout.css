@@ -10,6 +10,9 @@
 .nav button:hover, .foot button:hover { background: var(--fill1) }
 .nav kbd { margin-left: auto }
 .label { flex: none; margin: 8px 8px 0; padding: 14px 10px 0; border-top: 1px solid var(--line); color: var(--tx2); font-size: 13px; font-weight: 500 }
+#side .nav button:first-child { margin-bottom: 6px; border: 1px solid var(--line); background: var(--fill1) }
+#side .nav button:first-child:hover { background: var(--fill2) }
+.tasks > p { padding: 12px 10px; color: var(--tx3); font-size: 13px }
 .tasks { flex: 1; overflow: auto; padding: 4px 8px 12px }
 .proj { display: flex; align-items: center; width: 100%; height: 30px; margin-top: 12px; padding: 0 3px 0 10px; color: var(--tx3); font-size: 13px }
 .proj .ib { opacity: 0 }
@@ -35,6 +38,7 @@ body { background: var(--side) }
 #main { position: relative; isolation: isolate; display: flex; flex-direction: column; flex: 1; min-width: 0; margin: 8px 8px 8px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); overflow: clip }
 .noside #main { margin-left: 8px }
 .top { display: flex; align-items: center; gap: 2px; height: 48px; flex: none; padding: 0 8px }
+.top:not(.bare) { border-bottom: 1px solid var(--line) }
 .opener { display: none }
 .noside .opener { display: grid }
 .title { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 8px }
@@ -101,6 +105,8 @@ body { background: var(--side) }
 .card .head { display: flex; align-items: center; gap: 9px; padding: 13px 16px 0; font-weight: 550 }
 .card .head svg.i { color: var(--tx2) }
 .card .head small { margin-left: auto; font-size: 12.5px; font-weight: 400; color: var(--tx3) }
+.card.risk { border-color: color-mix(in srgb, var(--amber) 45%, transparent) }
+.card.risk .head svg.i, .card.risk .head small { color: var(--amber) }
 .card pre, .card .diff { max-height: 34vh; margin: 10px 12px 0; border: 1px solid var(--line); border-radius: 9px; background: var(--bg) }
 .card pre { padding: 9px 12px; white-space: pre-wrap; overflow-wrap: anywhere }
 .card .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px }

@@ -92,9 +92,11 @@ class Work {
     this.items = 0;
     this.list = h('div.rows');
     this.head = h('span.cut');
+    this.plus = this.minus = 0;
+    this.delta = h('span.delta');
     const flip = () => (this.byHand = true, this.node.classList.toggle('open'));
     this.node = h('div.work.one.open',
-      h('button.sum', { onclick: flip, hidden: true }, this.head, icon('turn', 'turn')),
+      h('button.sum', { onclick: flip, hidden: true }, this.head, this.delta, icon('turn', 'turn')),
       h('div.fold', this.list));
     put(this.node);
   }
@@ -110,6 +112,12 @@ class Work {
     }
     this.list.append(row);
     if (happening) rise(row, 6);
+  }
+
+  tally(add, del) {
+    this.plus += add;
+    this.minus += del || 0;
+    this.delta.replaceChildren(h('span.plus', '+' + this.plus), this.minus ? h('span.minus', '−' + this.minus) : '');
   }
 
   picture(src) {
@@ -252,9 +260,17 @@ class Step {
     });
   }
 
+  /** A call that waits for the user says so, instead of looking busy. */
+  ask(on) {
+    this.node.classList.toggle('asking', on);
+    this.title.textContent = !on ? toolText(this.name)[2] : this.name === 'ask_user' ? L('Yanıt bekliyor', 'Waiting for an answer') : L('Onay bekliyor', 'Waiting for approval');
+  }
+
   finish(m) {
     this.done = m;
+    this.node.classList.remove('asking');
     const x = m.meta || {}, [, past] = toolText(this.name);
+    if (x.add != null) this.home.tally(x.add, x.del);
     const denied = x.denied, stopped = x.stopped;
     const failed = !m.ok && !denied && !stopped;
     this.title.textContent = denied ? L('İzin verilmedi', 'Not allowed') : stopped ? L('Durduruldu', 'Stopped') : past;
@@ -501,6 +517,11 @@ const EVENTS = {
     if (!e.stopped) addPlanButton();
   },
 };
+
+export function markAsking() {
+  const asked = new Set(S.task?.approvals.map(c => c.id));
+  for (const [id, r] of rows) if (!r.done) r.ask(asked.has(id));
+}
 
 /** Handles an event about the open task. */
 export function threadEvent(e) {

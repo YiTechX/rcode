@@ -1,5 +1,11 @@
 # Changes
 
+## 0.11.1
+
+- A call that waits for approval says so instead of "running", and a risky one is marked in amber.
+- A folded group of steps is a small framed line with the number of changed lines.
+- Ctrl+K also opens providers, skills, appearance and usage.
+
 ## 0.11.0
 
 - A new look: black, the page as a framed sheet, a greeting in the middle, the folder joined to the message box, suggestions as small buttons, and skills and phone in the side bar.
